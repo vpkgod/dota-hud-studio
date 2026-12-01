@@ -1,6 +1,6 @@
 // Живое превью: разметка худа 1920×1080 и перевод настроек в CSS-переменные.
 import { boardPanel, treePanel } from './preview-panels.js';
-import { game, iconImg, img, shopPanel } from './preview-shop.js';
+import { game, iconImg, img, shopPanel, stashPanel } from './preview-shop.js';
 
 const varName = (id) => id.replace(/\./g, '-');
 const FIT = { stretch: '100% 100%', cover: 'cover', contain: 'contain' };
@@ -416,12 +416,14 @@ export function renderStage(stage, assets) {
   <div class="world" style="background-image:url('${asset('img/world.jpg?v=3')}')"></div>
   <div class="hud">
     ${topBar(assets)}
-    ${minimap(assets)}
-    ${buffRow(assets)}
-    ${centerPanel(assets)}
-    ${launcher(assets)}
+    <div class="bottom-hud">
+      ${minimap(assets)}
+      ${buffRow(assets)}
+      ${centerPanel(assets)}
+      ${launcher(assets)}
+    </div>
     ${shopPanel(assets)}
-    ${treePanel()}
+    <div class="bottom-hud bottom-hud-overlay">${stashPanel()}${treePanel()}</div>
     ${boardPanel(assets)}
   </div>`;
   pixelateMap(stage);

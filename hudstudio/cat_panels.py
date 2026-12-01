@@ -3,7 +3,7 @@
 Селекторы взяты из dota_hud_stat_branch.css и dota_hud_scoreboard.css.
 """
 
-from .cat_helpers import (DRAWER_KEEP, REBORN, REBORN_IMG, SCOREBOARD, STATBRANCH, block, color, emit, fill, grad, image, num,
+from .cat_helpers import (DRAWER_KEEP, HUD_IMG, REBORN, REBORN_IMG, SCOREBOARD, STATBRANCH, block, color, emit, fill, grad, image, num,
                           outline, sub, text, texture)
 
 # .ScoreboardClosed задаёт анимацию закрытия: правила блока действуют только на открытую таблицу.
@@ -28,6 +28,13 @@ def talent_tree():
                    REBORN_IMG + "statbranch_stat_background_psd.png"),
              color("tree.statColor", "Цвет под кнопкой атрибутов", "#222222", emit(STATBRANCH, "#StatUpgradeOption"),
                    "background-color")),
+        *sub("Метки под «+2 ко всем атрибутам»",
+             image("tree.statPipOn", "Взятая отметка",
+                   [emit(STATBRANCH, "#UpgradeStatLevelContainer .active_level.LevelPanel")],
+                   HUD_IMG + "pip_on_png.png", "75% 75%"),
+             image("tree.statPipOff", "Пустая отметка",
+                   [emit(STATBRANCH, "#UpgradeStatLevelContainer .LevelPanel:not(.active_level):not(.next_level)")],
+                   HUD_IMG + "pip_off_png.png")),
         *sub("Текст талантов",
              text("tree.label", label, "#e1e1e1", 15, hi=28),
              color("tree.disabled", "Цвет недоступных", "#676E70", emit(STATBRANCH, ".BranchChoice.Disabled .StatBonusLabel")),

@@ -240,6 +240,7 @@ async function start() {
     stage.classList.toggle('aghs-peek', controlId === 'aghs.scepterOn' || controlId === 'aghs.shardOn');
     // Фон подсказки виден только при наведении на кнопку талантов; подсветка одной стороны — когда доступна только она.
     stage.classList.toggle('tree-tip-peek', controlId === 'tree.bgTip');
+    stage.classList.toggle('tree-empty-pips', controlId === 'tree.statPipOff');
     stage.classList.toggle('scan-off', controlId === 'minimap.scanOff');
     stage.classList.toggle('glyph-off', controlId === 'minimap.glyphOff');
     stage.classList.toggle('glow-left', controlId === 'tree.selectLeft');

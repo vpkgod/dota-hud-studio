@@ -4,7 +4,7 @@ import { t } from './i18n.js';
 
 // Иконка каждого раздела; у открытого раздела она залитая.
 const ICONS = {
-  global: 'palette', bars: 'favorite', ab: 'bolt', talents: 'stars', inv: 'backpack', por: 'face',
+  global: 'palette', bottom: 'scoreboard', bars: 'favorite', ab: 'bolt', talents: 'stars', inv: 'backpack', por: 'face',
   top: 'groups', minimap: 'map', buffs: 'shield', launch: 'paid', shop: 'storefront', tree: 'account_tree',
   board: 'scoreboard', __changes: 'edit_note',
 };

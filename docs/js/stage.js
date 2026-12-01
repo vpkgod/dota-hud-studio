@@ -108,7 +108,10 @@ export function wireStage({ wrap, stage, tip, view, store, byId, groupsById, gro
   function startDrag(event, block) {
     const id = offsetOf(block);
     if (!id) return;
-    drag = { id, x: event.clientX, y: event.clientY, start: store.get()[id], moved: false };
+    const values = store.get();
+    const bottomScale = block.closest('.bottom-hud') ? values['bottom.scale'] / 100 : 1;
+    const centerScale = block.closest('.center') ? values['low.scale'] / 100 : 1;
+    drag = { id, x: event.clientX, y: event.clientY, start: values[id], scale: bottomScale * centerScale, moved: false };
     stage.setPointerCapture(event.pointerId);
   }
 
@@ -137,8 +140,9 @@ export function wireStage({ wrap, stage, tip, view, store, byId, groupsById, gro
   });
 
   function moveDrag(event) {
-    const dx = (event.clientX - drag.x) / view.scale();
-    const dy = (event.clientY - drag.y) / view.scale();
+    const scale = view.scale() * drag.scale;
+    const dx = (event.clientX - drag.x) / scale;
+    const dy = (event.clientY - drag.y) / scale;
     if (!drag.moved && Math.hypot(dx, dy) < DRAG_START_PX) return;
     drag.moved = true;
     tip.hidden = true;
