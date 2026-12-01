@@ -22,6 +22,9 @@
 .world { position: absolute; inset: 0; background: #10161c center / cover no-repeat; }
 .custom-world .world { background-image: var(--world) !important; }
 .hud { position: absolute; inset: 0; filter: hue-rotate(var(--fx-hue)) saturate(var(--fx-sat)) brightness(var(--fx-bright)) contrast(var(--fx-contrast)); }
+.bottom-hud { position: absolute; inset: 0; transform: scale(var(--bottom-scale)); transform-origin: bottom center; pointer-events: none; }
+.bottom-hud-overlay { z-index: 9; }
+.bottom-hud > :not(.mm-side) { pointer-events: auto; }
 .hud b, .hud em { font-style: normal; }
 
 /* Верхняя панель: размеры из dota_hud_top_bar.css */
@@ -395,8 +398,10 @@
 .tree-stat { position: absolute; left: 105.5px; bottom: 0; width: 209px; height: 48px; display: grid; place-items: center; border: 1px solid #1b2325; background: var(--tree-statColor); color: #e1e1e1; font-size: 15px; line-height: 15px; text-shadow: 1px 1px 2px #0008; }
 .tree-stat > span:first-of-type { position: relative; margin-bottom: 8px; }
 .tree-stat-pips { position: absolute; left: 0; right: 0; bottom: 4px; display: flex; justify-content: center; }
-.tree-stat-pips i { width: 8px; height: 4px; margin: 3px 2px; border-radius: 1px; background: var(--ab-pipOff); }
-.tree-stat-pips i.on { border-radius: 0; background: var(--ab-pipOn); }
+.tree-stat-pip { position: relative; width: 12px; height: 8px; }
+.tree-stat-pips.filled .img { background-position: 50% 35%; }
+.tree-stat-pips.empty, .tree-empty-pips .tree-stat-pips.filled { display: none; }
+.tree-empty-pips .tree-stat-pips.empty { display: flex; }
 
 /* Таблица по Tab: dota_hud_scoreboard.css. Колонки строкой слева направо: слот 48, имя 8+288, таланты 65 (−10/−10),
    уровень 2+48, золото 13+90, У 13+35, С 35, П 35, ульта 40, жалобы 120 — всего 820. Шапка 32, строка 68 через 70. */

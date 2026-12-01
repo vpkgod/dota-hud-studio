@@ -29,6 +29,9 @@ class RealCssTest(unittest.TestCase):
         for cid, control in catalog.controls().items():
             for target in control["emit"]:
                 text = (styles / target["file"]).read_text("utf8")
+                if target["file"] == "hud/dota_hud_stat_branch.css":
+                    # Разметка ветки подключает этот стиль для состояний отметок.
+                    text += (styles / "hud/dota_hud_ability_panel.css").read_text("utf8")
                 for selector in target["sel"]:
                     for token in re.findall(r"[#.][A-Za-z_][\w-]*", selector):
                         if token not in text and token not in layout_classes and token[1:] not in OUR_PANELS:

@@ -97,6 +97,17 @@ def overall():
              num("fx.sat", "Насыщенность", 100, 0, 250, everywhere("saturation"), unit="", div=100),
              num("fx.bright", "Яркость", 100, 30, 200, everywhere("brightness"), unit="", div=100),
              num("fx.contrast", "Контраст", 100, 30, 200, everywhere("contrast"), unit="", div=100)),
-        *sub("Размер", num("low.scale", "Масштаб нижней панели", 100, 40, 160,
-                           [{**emit(REBORN, "#center_with_stats"), "prop": "ui-scale"}], unit="%")),
     ]
+
+
+def bottom():
+    lower = emit(REBORN, "#lower_hud", "#minimap_container")
+    return sub(
+        "Размер",
+        num("bottom.scale", "Масштаб всей нижней панели", 100, 40, 100,
+            [{**lower, "prop": "ui-scale"}, {**lower, "prop": "width"},
+             {**lower, "raw": ["horizontal-align: center"]}],
+            unit="%"),
+        num("low.scale", "Масштаб центрального блока", 100, 40, 160,
+            [{**emit(REBORN, "#center_with_stats"), "prop": "ui-scale"}], unit="%"),
+    )

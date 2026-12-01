@@ -116,8 +116,11 @@ export function shopPanel(assets) {
         </div>
         <div class="shop-combines" data-c="shop.combines">${img('shop.combinesImg')}</div>
       </div>
-    </div>
-    <div class="stash">
+    </div>`;
+}
+
+export function stashPanel() {
+  return `<div class="stash">
       <span class="stash-grab">${t('Взять всё')}</span><b class="stash-title">${t('Тайник')}</b>
       <div class="stash-slots">${'<i></i>'.repeat(6)}</div>
     </div>`;
