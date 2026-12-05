@@ -150,7 +150,7 @@ test('сборка мода с видео: само видео, готовая �
   assert.deepEqual(asked, [id, 'panorama/layout/hud/hud_reborn']);
   const unpacked = unpackVpk(result.bytes);
   assert.deepEqual(Object.keys(unpacked).sort(), [
-    'panorama/layout/hud/hud_reborn.vxml_c', 'panorama/styles/hud/hud_reborn.vcss_c', 'panorama/videos/hudstudio/portrait.webm']);
+    'hudstudio/info.txt', 'panorama/layout/hud/hud_reborn.vxml_c', 'panorama/styles/hud/hud_reborn.vcss_c', 'panorama/videos/hudstudio/portrait.webm']);
   assert.deepEqual(unpacked['panorama/videos/hudstudio/portrait.webm'], webm);
   assert.deepEqual(unpacked['panorama/layout/hud/hud_reborn.vxml_c'], layout);
   const style = text(blocks(unpacked['panorama/styles/hud/hud_reborn.vcss_c']).DATA.subarray(6));
@@ -163,4 +163,27 @@ test('битое или слишком большое видео не попад
     loadStyle: async () => '', loadPng: async () => null, loadLayout: async () => new Uint8Array(1) };
   await assert.rejects(buildMod({ ...base, loadVideo: async () => null }), BuildError);
   await assert.rejects(buildMod({ ...base, loadVideo: async () => new Uint8Array([1, 2, 3, 4, 5]) }), BuildError);
+});
+
+test('в мод кладётся отчёт: версия игры, изменённые настройки, файлы и правила', async () => {
+  const result = await buildMod({
+    controls: controls(), values: { 'hp.label': '#ff0000', 'por.video': { id: 'b'.repeat(16), fit: 'cover', w: 10, h: 10 } }, slot: 97,
+    loadStyle: async () => '', loadPng: async () => null,
+    loadVideo: async () => new Uint8Array([0x1a, 0x45, 0xdf, 0xa3, 1]),
+    loadLayout: async () => new Uint8Array(3),
+    info: { game: { build: '6996', date: 'Nov 24 2026' }, layout: { build: '6995' }, builtAt: new Date(Date.UTC(2026, 10, 27, 13, 5)) },
+  });
+  const report = text(unpackVpk(result.bytes)['hudstudio/info.txt']);
+  assert.ok(result.files.some((f) => f.path === 'hudstudio/info.txt'));
+  assert.ok(report.includes('Собрано: 2026-11-27 13:05 UTC'));
+  assert.ok(report.includes('Файл: pak97_dir.vpk'));
+  assert.ok(report.includes('сборка Dota 6996 (Nov 24 2026)'));
+  assert.ok(report.includes('разметка худа собрана под сборку Dota 6995'));
+  assert.ok(report.includes('Изменённые настройки (2):'));
+  assert.ok(report.includes('- [hp.label] '));
+  assert.ok(report.includes('"#ff0000"'));
+  assert.ok(/- panorama\/layout\/hud\/hud_reborn\.vxml_c .*ЗАМЕНЯЕТ/.test(report));
+  assert.ok(report.includes('/* hud/dota_hud_health_mana.css */'));
+  assert.ok(report.includes('.Reborn #HealthLabel{color: #ff0000;}'));
+  assert.ok(report.includes('{"hp.label":"#ff0000","por.video":'));
 });

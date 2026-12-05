@@ -288,11 +288,12 @@ button.primary .badge { background: var(--on-primary); color: var(--primary); ma
 }
 @keyframes drop { from { opacity: 0; transform: scale(.92) translateY(-6px); } }
 .popover.menu button { display: flex; justify-content: flex-start; gap: 12px; width: 100%; min-height: 44px; border-radius: 0 !important; text-align: left; background: none !important; padding: 0 16px !important; font-weight: 500; color: var(--on-surface) !important; }
+.popover.menu button:disabled { opacity: .38; }
 .popover.menu .ic { color: var(--on-surface-variant); }
 .popover.menu button.danger { color: var(--error) !important; }
 .popover.menu button.danger .ic { color: inherit; }
 .popover hr { border: 0; border-top: 1px solid var(--outline-variant); margin: 8px 0; }
-.view-menu { display: grid; gap: 10px; padding: 16px; min-width: 300px; }
+.view-menu { display: grid; gap: 10px; padding: 16px; min-width: min(300px, calc(100vw - 24px)); max-height: min(68vh, 480px); overflow-y: auto; }
 .view-menu .line { display: grid; grid-template-columns: 84px 1fr; align-items: center; gap: 10px; font-size: 13.5px; }
 .view-menu .check { grid-template-columns: auto 1fr; }
 .view-menu input[type='checkbox'] { width: 18px; height: 18px; margin: 0; accent-color: var(--primary); }

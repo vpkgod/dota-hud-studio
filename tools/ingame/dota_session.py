@@ -24,7 +24,9 @@ from evdev import AbsInfo, UInput, ecodes
 
 GAME = Path.home() / ".local/share/Steam/steamapps/common/dota 2 beta/game"
 LOG = GAME / "dota/console.log"
-MOD_SLOT = GAME / "dota_russian/pak79_dir.vpk"  # слот, которого нет среди модов пользователя
+# Слот, которого нет среди модов пользователя. Меньший номер важнее: моды пользователя с номером ниже 79
+# (pak12 — его худ) перекрывают пробный, тогда нужен HUDSTUDIO_SLOT=pak02_dir.vpk.
+MOD_SLOT = GAME / "dota_russian" / os.environ.get("HUDSTUDIO_SLOT", "pak79_dir.vpk")
 PAK01 = GAME / "dota/pak01_dir.vpk"
 CARDS = Path(__file__).resolve().parents[2] / "cache/ingame_cards"  # картинки карточек героев
 OUTPUT = os.environ.get("HUDSTUDIO_OUTPUT", "HDMI-A-1")  # монитор для grim

@@ -71,8 +71,25 @@ def _outline(value) -> str:
     return f"text-shadow: 0px 0px {value['w']}px {_number(strength)} {value['c']}"
 
 
-def _glow(value) -> str:
-    return f"box-shadow: {value['c']} 0px 0px {value['w'] * 2}px {value['w']}px"
+_READY_FLASH = "@keyframes 'HudStudioReadyFlash'"
+
+
+def _glow(target, value, values) -> list[str]:
+    if not value["on"]:
+        return []
+    color, strength = value["c"], value["w"]
+    if "edge_width" in target:
+        width_id = target["edge_width"]
+        width = values.get(width_id, catalog.controls()[width_id]["default"])
+        fade = _number(1 - strength * .015)
+        return [f"border-right: {_number(width)}px solid {color}",
+                "background-color: gradient( linear, 0% 0%, 100% 0%, "
+                f"from( #00000000 ), color-stop( {fade}, #00000000 ), to( {color} ) )"]
+    inset = "inset " if target.get("inset") else ""
+    shadow = f"box-shadow: {inset}{color} 0px 0px {strength * 2}px {strength}px"
+    if target.get("ready_flash"):
+        return [shadow, "background-color: #00000000", "animation-name: HudStudioReadyFlash"]
+    return [shadow]
 
 
 # Ширина нижней панели у героя с четырьмя способностями (как в превью): 219 слева + кнопки + 302 справа.
@@ -162,7 +179,7 @@ def _declarations(control, target, value, values=None) -> list[str]:
     if kind == "outline":
         return [_outline(value)] if value["on"] else []
     if kind == "glow":
-        return [_glow(value)] if value["on"] else []
+        return _glow(target, value, values)
     if kind == "num":
         return [f"{target['prop']}: {_num_value(control, target, value)}"]
     if kind == "toggle":
@@ -197,13 +214,17 @@ def _collect(values: dict) -> dict:
             if "sum" in target or "lead" in target or ("raw" in target and control["type"] in ("num", "offset")):  # общее правило пишем один раз, сколько бы блоков его ни просили
                 new = [d for d in new if d not in old]
             rules[key] = [*old, *new]
+            if new and target.get("ready_flash"):
+                rules[(_READY_FLASH,)] = ["0%{opacity:1;}", "100%{opacity:0;}"]
     return files
 
 
 def _render(rules: dict) -> str:
     blocks = []
     for selectors, decls in rules.items():
-        if decls:
+        if selectors == (_READY_FLASH,):
+            blocks.append(_READY_FLASH + "{" + "".join(decls) + "}\n")
+        elif decls:
             body = "".join(f"\t{d};\n" for d in decls)
             blocks.append(f"{','.join(selectors)}\n{{\n{body}}}\n")
     return "\n".join(blocks)

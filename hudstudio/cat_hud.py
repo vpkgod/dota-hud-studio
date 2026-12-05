@@ -16,6 +16,27 @@ def _bar_radius(cid, left, right):
     ])
 
 
+def _shield(cid, title, panel, colors):
+    target = emit(HEALTH, f".Reborn #{panel} .ProgressBarLeft")
+    return sub(
+        title,
+        fill(cid + ".fill", "Цвет полоски", grad(colors[0], (.1, colors[0]), (.7, colors[1]), colors[1]), target),
+        num(cid + ".height", "Высота", 4, 2, 16, [{**emit(HEALTH, f".Reborn #{panel}"), "prop": "height"}]),
+        glow(cid + ".glow", "Свечение", {**target, "inset": True}, {"on": False, "c": colors[0], "w": 2}),
+    )
+
+
+def _ready_flash(prefix, selector):
+    target = emit(ABILITY, selector)
+    return sub(
+        "Вспышка готовности",
+        glow(prefix + ".readyGlow", "Подсветка рамки", {**target, "inset": True, "ready_flash": True},
+             {"on": False, "c": "#E7D291", "w": 2}),
+        num(prefix + ".readyTime", "Длительность вспышки", .4, .15, 1.2,
+            [{**target, "prop": "animation-duration"}], unit="s", step=.05),
+    )
+
+
 def bars():
     hp_left = emit(HEALTH, ".Reborn #HealthProgress .ProgressBarLeft")
     hp_right = emit(HEALTH, ".Reborn #HealthProgress .ProgressBarRight")
@@ -39,6 +60,20 @@ def bars():
              num("hp.height", "Высота", 26, 8, 60, [{**emit(HEALTH, ".Reborn #HealthContainer"), "prop": "height"}]),
              _bar_radius("hp.radius", hp_left, hp_right),
              glow("hp.glow", "Свечение", hp_left)),
+        *sub("Светящаяся кромка здоровья",
+             glow("hp.edge", "Свечение кромки",
+                  emit(HEALTH, ".Reborn DOTAHealthMana #HealthProgress .ProgressBarLeft .DotaSceneContainer", edge_width="hp.edgeWidth"),
+                  {"on": False, "c": "#D3FF91", "w": 2}),
+             num("hp.edgeWidth", "Толщина кромки", 2, 1, 8, [])),
+        *_shield("shieldAll", "Общий щит", "AllBarrierProgress", ("#FFE39B", "#D8AE53")),
+        *_shield("shieldPhysical", "Физический щит", "PhysicalBarrierProgress", ("#FC6A62", "#AE2F28")),
+        *_shield("shieldMagic", "Магический щит", "MagicBarrierProgress", ("#80BDFF", "#5B93D1")),
+        *sub("Низкое ХП в боковом списке героев",
+             fill("hp.lowFill", "Цвет полоски", grad("#425d25", (.2, "#6c993d"), (.5, "#719f40"), "#425d25"),
+                  emit("hud/dota_hud_herodisplay.css", ".LowHealth #HealthProgress .ProgressBarLeft")),
+             glow("hp.lowGlow", "Свечение рамки портрета",
+                  emit("hud/dota_hud_herodisplay.css", ".LowHealth #HeroDisplayContainer"),
+                  {"on": False, "c": "#FF524C", "w": 2})),
         *sub("Цифры здоровья",
              text("hp.label", hp_text, "#ffffff", 18, hi=36),
              color("hp.regen", "Цвет регенерации", "#3ED038", hp_regen),
@@ -97,6 +132,7 @@ def abilities():
              text("ab.cd", cooldown, "#ffffff", 28, hi=48),
              color("ab.noMana", "Цвет, когда нет маны", "#1569be",
                    emit(ABILITY, ".insufficient_mana #AbilityImage"), "wash-color")),
+        *_ready_flash("ab", ".Reborn #abilities #Shine.do_shine"),
         *sub("Цена и клавиши",
              text("ab.mana", mana_cost, "#57b7ff", 14, hi=28),
              color("ab.hotkeyBg", "Фон клавиши", "#212726", emit(ABILITY, ".Reborn #Hotkey"), "background-color"),
@@ -176,6 +212,7 @@ def inventory():
                   {**slot, "prop": "border-radius"}])),
         *sub("Заряды на предметах", text("inv.charges", emit(ABILITY, "#ItemCharges"), "#ffffff", 16, hi=32)),
         *sub("Перезарядка предметов", text("inv.cd", emit(ABILITY, ".InventoryItem #CooldownTimer"), "#ffffff", 16, hi=36)),
+        *_ready_flash("inv", ".Reborn .InventoryItem #Shine.do_shine"),
         *sub("Телепорт и нейтральный слот",
              image("inv.tp", "Фон телепорта", [emit(REBORN, "#inventory_tpscroll_slot")],
                    REBORN_IMG + "bg_tp_slot_png.png"),

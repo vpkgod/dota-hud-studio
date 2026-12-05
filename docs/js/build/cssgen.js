@@ -104,7 +104,25 @@ function summed(target, values) {
   return { x: moves.reduce((a, m) => a + m.x, 0) + (target.dx || 0), y: moves.reduce((a, m) => a + m.y, 0) };
 }
 
-function declarations(control, target, value, values = {}) {
+const READY_FLASH = "@keyframes 'HudStudioReadyFlash'";
+
+function glow(target, value, values, defaults) {
+  if (!value.on) return [];
+  const { c, w } = value;
+  if (target.edge_width) {
+    const width = values[target.edge_width] ?? defaults.get(target.edge_width);
+    const fade = number(1 - w * .015);
+    return [
+      `border-right: ${number(width)}px solid ${c}`,
+      `background-color: gradient( linear, 0% 0%, 100% 0%, from( #00000000 ), color-stop( ${fade}, #00000000 ), to( ${c} ) )`,
+    ];
+  }
+  const inset = target.inset ? 'inset ' : '';
+  const shadow = `box-shadow: ${inset}${c} 0px 0px ${w * 2}px ${w}px`;
+  return target.ready_flash ? [shadow, 'background-color: #00000000', 'animation-name: HudStudioReadyFlash'] : [shadow];
+}
+
+function declarations(control, target, value, values, defaults) {
   if (target.lead) return follow(target, values);
   // Готовое правило для соседней панели (спрятать тень), а не значение самой настройки.
   if ((control.type === 'num' || control.type === 'offset') && target.raw) return target.raw;
@@ -113,7 +131,7 @@ function declarations(control, target, value, values = {}) {
     case 'color': return [`${target.prop}: ${value}`, ...(target.extra || [])];
     // Те же сочетания размытия и силы, что в CSS игры: 1px/3, 3px/4, 6px/6.
     case 'outline': return value.on ? [`text-shadow: 0px 0px ${value.w}px ${number(3 + (value.w - 1) * 0.6)} ${value.c}`] : [];
-    case 'glow': return value.on ? [`box-shadow: ${value.c} 0px 0px ${value.w * 2}px ${value.w}px`] : [];
+    case 'glow': return glow(target, value, values, defaults);
     case 'num': return [`${target.prop}: ${number((value + (target.delta || 0)) / control.div)}${control.unit}`];
     case 'toggle': return value ? [] : [target.off];
     case 'offset': return offset(target, target.sum ? summed(target, values) : value, values);
@@ -130,6 +148,7 @@ function declarations(control, target, value, values = {}) {
 /** Map(файл → Map(селекторы → объявления)); порядок совпадает с каталогом. */
 function collect(controls, values) {
   const files = new Map();
+  const defaults = new Map(controls.map((c) => [c.id, c.default]));
   for (const control of controls) {
     const value = control.id in values ? values[control.id] : control.default;
     if (same(value, control.default)) continue;
@@ -138,10 +157,11 @@ function collect(controls, values) {
       const rules = files.get(target.file);
       const key = target.sel.join(',');
       const old = rules.get(key) || [];
-      let fresh = declarations(control, target, value, values);
+      let fresh = declarations(control, target, value, values, defaults);
       // Общее правило пишем один раз, сколько бы блоков его ни просили.
       if (target.sum || target.lead || (target.raw && (control.type === 'num' || control.type === 'offset'))) fresh = fresh.filter((d) => !old.includes(d));
       rules.set(key, [...old, ...fresh]);
+      if (fresh.length && target.ready_flash) rules.set(READY_FLASH, ['0%{opacity:1;}', '100%{opacity:0;}']);
     }
   }
   return files;
@@ -151,8 +171,11 @@ function render(rules, block) {
   return [...rules].filter(([, decls]) => decls.length).map(([selectors, decls]) => block(selectors, decls));
 }
 
-const pretty = (selectors, decls) => `${selectors}\n{\n${decls.map((d) => `\t${d};\n`).join('')}}\n`;
-const compact = (selectors, decls) => `${selectors}{${decls.map((d) => `${d};`).join('')}}`;
+const compact = (selectors, decls) =>
+  `${selectors}{${selectors === READY_FLASH ? decls.join('') : decls.map((d) => `${d};`).join('')}}`;
+const pretty = (selectors, decls) => selectors === READY_FLASH
+  ? `${compact(selectors, decls)}\n`
+  : `${selectors}\n{\n${decls.map((d) => `\t${d};\n`).join('')}}\n`;
 
 function generateWith(controls, values, block, joiner) {
   const out = {};
