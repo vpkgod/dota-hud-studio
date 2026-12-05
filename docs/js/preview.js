@@ -1,5 +1,5 @@
 // Живое превью: разметка худа 1920×1080 и перевод настроек в CSS-переменные.
-import { boardPanel, treePanel } from './preview-panels.js';
+import { boardPanel, rankPanel, treePanel } from './preview-panels.js';
 import { game, iconImg, img, shopPanel, stashPanel } from './preview-shop.js';
 
 const varName = (id) => id.replace(/\./g, '-');
@@ -459,6 +459,7 @@ export function renderStage(stage, assets) {
     ${shopPanel(assets)}
     <div class="bottom-hud bottom-hud-overlay">${stashPanel()}${treePanel()}</div>
     ${boardPanel(assets)}
+    ${rankPanel()}
   </div>`;
   pixelateMap(stage);
 }

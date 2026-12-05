@@ -6,7 +6,7 @@ import { t } from './i18n.js';
 const ICONS = {
   global: 'palette', bottom: 'scoreboard', bars: 'favorite', ab: 'bolt', talents: 'stars', inv: 'backpack', por: 'face',
   top: 'groups', minimap: 'map', buffs: 'shield', launch: 'paid', shop: 'storefront', tree: 'account_tree',
-  board: 'scoreboard', __changes: 'edit_note',
+  board: 'scoreboard', ranks: 'stars', __changes: 'edit_note',
 };
 
 export function createNav({ root, areas, groups, onGroup, onChanges, onSearch }) {

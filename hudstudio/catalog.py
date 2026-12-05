@@ -6,7 +6,7 @@ CSS Dota 2 (при совпадении силы селектора наше п�
 Сами настройки лежат в cat_hud.py, cat_shop.py и cat_world.py.
 """
 
-from . import cat_hud, cat_panels, cat_shop, cat_world
+from . import cat_hud, cat_panels, cat_ranks, cat_shop, cat_world
 
 
 # Короткие пояснения к настройкам, где название само не объясняет, что изменится.
@@ -53,7 +53,7 @@ AREAS = [
 
 # Порядок разделов в меню: сначала по крупным разделам, внутри — как на экране.
 GROUP_ORDER = ["global", "bottom", "bars", "ab", "talents", "inv", "por",
-               "top", "minimap", "buffs", "launch", "shop", "tree", "board"]
+               "top", "minimap", "buffs", "launch", "shop", "tree", "board", "ranks"]
 
 # Эти настройки работают только в игре: в превью нет такого состояния.
 GAME_ONLY = {"shop.searchText", "tree.description", "board.ultCd", "board.ultMana",
@@ -72,6 +72,8 @@ def groups():
 
 def _groups():
     return [
+        {"id": "ranks", "area": "windows", "title": "Ранги", "about": "Свои картинки медалей и звёзд. Меняется только внешний вид, само звание остаётся прежним.",
+         "scene": "ranks", "controls": cat_ranks.medals()},
         {"id": "global", "area": "common", "title": "Весь худ", "about": "Цвет сразу всего интерфейса.",
          "controls": cat_world.overall()},
         {"id": "bottom", "area": "bottom", "title": "Общий масштаб", "about": "Размер элементов внизу экрана.",

@@ -11,6 +11,28 @@ const TALENTS = [
 ];
 const STAT_PIPS = 7;
 
+// Галерея файлов медалей. В Dota медаль и звёзды — два слоя одинакового размера (ui_rank_badge.xml).
+export function rankPanel() {
+  const medals = [
+    ['rank.medal0', t('Без ранга')], ['rank.medal1', t('Рекрут')], ['rank.medal2', t('Страж')],
+    ['rank.medal3', t('Рыцарь')], ['rank.medal4', t('Герой')], ['rank.medal5', t('Легенда')],
+    ['rank.medal6', t('Властелин')], ['rank.medal7', t('Божество')], ['rank.medal8', t('Титан')],
+    ['rank.medal8a', t('Титан — вариант 2')], ['rank.medal8b', t('Титан — вариант 3')],
+    ['rank.medal8c', t('Титан — вариант 4')], ['rank.medal8inactive', t('Титан — неактивный')],
+  ];
+  const pips = [
+    ['rank.pip1', t('1 звезда')], ['rank.pip2', t('2 звезды')], ['rank.pip3', t('3 звезды')],
+    ['rank.pip4', t('4 звезды')], ['rank.pip5', t('5 звёзд')], ['rank.pip6', t('6 звёзд')], ['rank.pip7', t('7 звёзд')],
+  ];
+  const card = ([id, title]) => `<div class="rank-card" data-c="${id}">
+    <div class="rank-picture">${img(id)}</div><span>${title}</span></div>`;
+  return `<div class="rank-gallery" data-tab="ranks">
+    <h2>${t('Медали')}</h2><div class="rank-grid">${medals.map((item) => card(item)).join('')}</div>
+    <h2>${t('Звёзды')}</h2><div class="rank-grid">${pips.map((item) => card(item)).join('')}</div>
+    <div class="rank-stars">${card(['rank.star', t('Золотая звезда')])}${card(['rank.starShadow', t('Тень звезды')])}</div>
+  </div>`;
+}
+
 /** Строка ветки (BranchPair): подсветка доступного выбора, два таланта по 190×47 и уровень между ними. */
 function talentRow(talent, index) {
   const active = !talent.chosen;
