@@ -92,8 +92,8 @@ def outline(cid, label, target, preview_off=PREVIEW_TEXT_SHADOW):
             "emit": [{**target, "prop": "text-shadow"}], "preview_off": preview_off}
 
 
-def glow(cid, label, target):
-    return {"id": cid, "label": label, "type": "glow", "default": NO_SHADOW,
+def glow(cid, label, target, default=NO_SHADOW):
+    return {"id": cid, "label": label, "type": "glow", "default": default,
             "emit": [{**target, "prop": "box-shadow"}]}
 
 

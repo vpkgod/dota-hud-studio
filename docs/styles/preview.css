@@ -167,6 +167,24 @@
 .bar > i { display: block; height: 100%; }
 .bar-l { position: relative; }
 .hp .bar-l { width: var(--hp-pct); background: var(--hp-fill); border-radius: var(--hp-radius); box-shadow: var(--hp-glow); overflow: hidden; }
+.hp-edge { position: absolute; inset: 0; pointer-events: none; border-right: calc(var(--hp-edgeWidth) * var(--hp-edge-on)) solid var(--hp-edge-color); background: var(--hp-edge); }
+.health-shield { display: none; align-items: center; min-height: 16px; gap: 4px; color: white; font-size: 12px; }
+.health-shield > i { flex: 1; }
+.stage[data-shield="All"] .health-shield[data-shield-kind="All"],
+.stage[data-shield="Physical"] .health-shield[data-shield-kind="Physical"],
+.stage[data-shield="Magic"] .health-shield[data-shield-kind="Magic"] { display: flex; }
+.health-shield[data-shield-kind="All"] i { height: var(--shieldAll-height); background: var(--shieldAll-fill); box-shadow: var(--shieldAll-glow); }
+.health-shield[data-shield-kind="Physical"] i { height: var(--shieldPhysical-height); background: var(--shieldPhysical-fill); box-shadow: var(--shieldPhysical-glow); }
+.health-shield[data-shield-kind="Magic"] i { height: var(--shieldMagic-height); background: var(--shieldMagic-fill); box-shadow: var(--shieldMagic-glow); }
+.low-health-portrait { display: none; position: absolute; left: 20px; top: 150px; width: 89px; }
+:is(.low-health-on, .low-health-peek) .low-health-portrait { display: block; }
+.low-health-frame { position: relative; width: 89px; height: 50px; box-shadow: var(--hp-lowGlow); }
+.low-health-frame img { width: 100%; height: 100%; object-fit: cover; }
+.low-health-bar { margin-top: 2px; height: 8px; background: #17200d; }
+.low-health-bar i { display: block; width: 20%; height: 100%; background: var(--hp-lowFill); animation: low-hp-pulse 1s ease-in-out infinite; }
+.low-mana-bar { height: 4px; background: linear-gradient(to right, #4165ce 58%, #101932 58%); }
+@keyframes low-hp-pulse { 50% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .low-health-bar i { animation: none; } }
 .hp .bar-r { flex: 1; background: var(--hp-track); border-radius: 0 var(--hp-radius) var(--hp-radius) 0; }
 /* В режиме цветовой слепоты правило игры красит и врага (сила селектора та же, оно ниже в файле), но своё правило врага
    стоит в моде после него — тогда виден цвет врага (enemy-own). */
@@ -188,11 +206,25 @@
 .ab-slot { display: flex; flex-direction: column; align-items: center; flex: none; margin-left: 7px; }
 .innate + .ab-slot { margin-left: 8px; }
 .ab-btn { position: relative; width: calc(var(--ab-size) - 6px); height: calc(var(--ab-size) - 6px); }
+.ready-effect { position: absolute; inset: 2px; opacity: 0; pointer-events: none; z-index: 1; }
+.ready-effect[data-ready="ab"] { --ready-shadow: var(--ab-readyGlow); --ready-custom: var(--ab-readyGlow-on); --ready-time: var(--ab-readyTime); }
+.ready-effect[data-ready="inv"] { --ready-shadow: var(--inv-readyGlow); --ready-custom: var(--inv-readyGlow-on); --ready-time: var(--inv-readyTime); }
+.round .ready-effect { border-radius: inherit; }
+.no-items .ready-effect[data-ready="inv"] { visibility: hidden; }
+.ready-effect::before { content: ''; position: absolute; inset: 0; border-radius: inherit; opacity: calc(1 - var(--ready-custom)); background: linear-gradient(125deg, transparent 34%, #fff9 50%, transparent 66%); }
+.ready-effect::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--ready-shadow); }
 .ab-img { position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); border-radius: var(--ab-radius); }
 .ab-bevel { position: absolute; inset: 0; display: var(--ab-bevel); pointer-events: none; }
 .ab-cd { position: absolute; inset: 3px; background: var(--ab-cdColor); display: none; border-radius: var(--ab-radius); -webkit-mask-image: conic-gradient(#0000 var(--cd-done, 0%), #000 0); mask-image: conic-gradient(#0000 var(--cd-done, 0%), #000 0); }
-.ab-cd.show { display: block; }
-.ab-cdtext { position: absolute; inset: 0; display: grid; place-items: center; padding-top: 2px; font-size: var(--ab-cdSize); font-weight: 600; color: var(--ab-cd); text-shadow: var(--ab-cdOutline), 0 0 6px #000, 0 0 6px #000, 0 0 3px #000; }
+.ab-no-mana { display: none; position: absolute; inset: 3px; border-radius: var(--ab-radius); background: var(--ab-noMana); opacity: .7; mix-blend-mode: color; }
+.stage[data-abilities="no-mana"] .ab-no-mana, .ability-no-mana-peek .ab-no-mana { display: block; }
+.stage[data-abilities="no-mana"] .castable .ab-img, .ability-no-mana-peek .castable .ab-img { filter: brightness(.65); }
+.stage[data-abilities="no-mana"] .castable .ab-mana, .ability-no-mana-peek .castable .ab-mana { color: var(--ab-noMana); }
+.stage[data-abilities="mixed"]:not(.ability-no-mana-peek) .sample-cooldown .ab-cd,
+.stage[data-abilities="cooldown"]:not(.ability-no-mana-peek) .ab-cd { display: block; }
+.stage[data-abilities="mixed"]:not(.ability-no-mana-peek) .sample-cooldown .ab-cdtext,
+.stage[data-abilities="cooldown"]:not(.ability-no-mana-peek) .ab-cdtext { display: grid; }
+.ab-cdtext { position: absolute; inset: 0; display: none; place-items: center; padding-top: 2px; font-size: var(--ab-cdSize); font-weight: 600; color: var(--ab-cd); text-shadow: var(--ab-cdOutline), 0 0 6px #000, 0 0 6px #000, 0 0 3px #000; }
 .ab-mana { position: absolute; right: 0; bottom: -3px; font-size: var(--ab-manaSize); color: var(--ab-mana); text-shadow: var(--ab-manaOutline), 0 0 3px #000, 0 0 3px #000; font-weight: 600; }
 .ab-pips { display: flex; justify-content: center; height: 30px; padding-top: 4px; }
 .ab-pips i { width: 8px; height: 4px; margin: 3px 2px; border-radius: 1px; background: var(--ab-pipOff); }
@@ -226,7 +258,8 @@
 .inv-items, .inv-over { position: absolute; left: 0; right: 0; top: 0; }
 .inv-items { bottom: 0; background: var(--inv-bgColor); }
 /* «Вид → Без предметов»: пустые ячейки, как у героя без инвентаря */
-.no-items .inv .item, .no-items .rounds .round-item, .no-items .charges, .no-items .itemcd { display: none; }
+.stage:not(.full-items) .inv .full-only,
+.no-items .inv .item, .no-items .rounds .round-item, .no-items .round-count, .no-items .charges, .no-items .itemcd { display: none; }
 .inv-over { height: 105px; border-bottom: 1px solid #000e; }
 .inv-grid { position: absolute; left: 3px; top: 6px; right: 0; display: flex; flex-wrap: wrap; z-index: 1; }
 .slot { position: relative; width: var(--inv-slotW); height: var(--inv-slotH); margin: 2px 3px; background: var(--inv-slotColor); border-radius: var(--inv-radius); }
@@ -399,9 +432,15 @@
 .tree-stat > span:first-of-type { position: relative; margin-bottom: 8px; }
 .tree-stat-pips { position: absolute; left: 0; right: 0; bottom: 4px; display: flex; justify-content: center; }
 .tree-stat-pip { position: relative; width: 12px; height: 8px; }
-.tree-stat-pips.filled .img { background-position: 50% 35%; }
-.tree-stat-pips.empty, .tree-empty-pips .tree-stat-pips.filled { display: none; }
-.tree-empty-pips .tree-stat-pips.empty { display: flex; }
+.tree-stat-pip > i { position: absolute; inset: 0; }
+.tree-stat-pip .filled .img { background-position: 50% 35%; }
+.tree-stat-pip .empty,
+.stage[data-pips="partial"] .tree-stat-pip:not(.allocated) .filled,
+.stage[data-pips="empty"] .tree-stat-pip .filled,
+.tree-empty-pips .tree-stat-pip .filled { display: none; }
+.stage[data-pips="partial"] .tree-stat-pip:not(.allocated) .empty,
+.stage[data-pips="empty"] .tree-stat-pip .empty,
+.tree-empty-pips .tree-stat-pip .empty { display: block; }
 
 /* Таблица по Tab: dota_hud_scoreboard.css. Колонки строкой слева направо: слот 48, имя 8+288, таланты 65 (−10/−10),
    уровень 2+48, золото 13+90, У 13+35, С 35, П 35, ульта 40, жалобы 120 — всего 820. Шапка 32, строка 68 через 70. */

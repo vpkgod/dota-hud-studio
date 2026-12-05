@@ -23,6 +23,16 @@ export function createExporter({ dialog, store, controls, images, game, sizes = 
     return new Uint8Array(await response.arrayBuffer());
   }
 
+  // Под какую сборку Dota собрана готовая разметка (пишет python3 -m hudstudio.layout): для отчёта в моде.
+  async function layoutInfo() {
+    try {
+      const response = await fetch('layout/source.json');
+      return response.ok ? await response.json() : {};
+    } catch {
+      return {};
+    }
+  }
+
   async function loadStyle(name) {
     if (!styleCache.has(name)) {
       const response = await fetch(`gamecss/${name}`);
@@ -63,7 +73,8 @@ export function createExporter({ dialog, store, controls, images, game, sizes = 
       status.className = 'status';
       status.textContent = t('Собираю худ…');
       try {
-        const mod = await buildMod({ controls, values: store.get(), slot: n, loadStyle, loadPng: images.bytes, loadVideo: images.bytes, loadLayout, sizes });
+        const info = { game, layout: await layoutInfo(), userAgent: navigator.userAgent };
+        const mod = await buildMod({ controls, values: store.get(), slot: n, loadStyle, loadPng: images.bytes, loadVideo: images.bytes, loadLayout, sizes, info });
         downloadBlob(mod.name, new Blob([mod.bytes], { type: 'application/octet-stream' }));
         status.className = 'status good';
         status.textContent = t('Готово: {name}, {size}. Файл ушёл в папку загрузок.', { name: mod.name, size: sizeText(mod.bytes.length) });

@@ -16,6 +16,7 @@ from pathlib import Path
 from . import catalog
 from .assets import Assets
 from .config import Config, load_config
+from .export import _game_version
 from .tools import run_tool
 
 SOURCE = "panorama/layout/hud/hud_reborn.xml"
@@ -86,7 +87,8 @@ def build(cfg: Config, run=run_tool) -> Path:
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(compiled)
     _check(cfg, target, xml, run)
-    meta = {"cache": assets.root.name, "panels": len(re.findall(r'\bid="', xml))}
+    meta = {"cache": assets.root.name, "panels": len(re.findall(r'\bid="', xml)),
+            "build": _game_version(cfg)["build"]}
     (cfg.site_dir / SITE_META).write_text(json.dumps(meta), "utf8")
     shutil.rmtree(_dota_root(cfg) / "game/dota_addons" / ADDON, ignore_errors=True)
     return target

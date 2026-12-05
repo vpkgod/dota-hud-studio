@@ -10,7 +10,7 @@ import { startMotion } from './motion.js';
 import { createNav } from './nav.js';
 import { createPanel } from './panel.js';
 import { applyValues, renderStage, setBars } from './preview.js';
-import { exportProject, readProject } from './project-file.js';
+import { exportProject, exportSection, readProject, readSection } from './project-file.js';
 import { createView, wireStage } from './stage.js';
 import { loadPrefs, loadProject, savePrefs, saveProject } from './storage.js';
 import { createStore } from './store.js';
@@ -241,6 +241,9 @@ async function start() {
     // Фон подсказки виден только при наведении на кнопку талантов; подсветка одной стороны — когда доступна только она.
     stage.classList.toggle('tree-tip-peek', controlId === 'tree.bgTip');
     stage.classList.toggle('tree-empty-pips', controlId === 'tree.statPipOff');
+    stage.classList.toggle('ability-no-mana-peek', controlId === 'ab.noMana');
+    stage.dataset.shield = controlId?.match(/^shield(All|Physical|Magic)\./)?.[1] || $('pvShield').value;
+    stage.classList.toggle('low-health-peek', controlId === 'hp.lowFill' || controlId === 'hp.lowGlow');
     stage.classList.toggle('scan-off', controlId === 'minimap.scanOff');
     stage.classList.toggle('glyph-off', controlId === 'minimap.glyphOff');
     stage.classList.toggle('glow-left', controlId === 'tree.selectLeft');
@@ -270,6 +273,7 @@ async function start() {
     onHover: hint,
     onView: (current) => {
       nav.setActive(current);
+      $('exportSection').disabled = current.kind !== 'group';
       if (current.kind === 'group') {
         lastGroup = current.id;
         setScene(groupsById[current.id].scene || sceneByHand, false);
@@ -361,6 +365,30 @@ async function start() {
       toast(t('Этот файл не подходит. Нужен файл, сохранённый в HUD Studio.'));
     }
   });
+  $('exportSection').addEventListener('click', async () => {
+    const current = panel.view();
+    closeFileMenu();
+    if (current.kind !== 'group') return;
+    try {
+      await exportSection(groupsById[current.id], store.get(), images);
+    } catch {
+      toast(t('Не удалось сохранить раздел. Проверь, что все его файлы доступны.'));
+    }
+  });
+  $('importSection').addEventListener('click', () => { closeFileMenu(); $('sectionInput').click(); });
+  $('sectionInput').addEventListener('change', async (event) => {
+    const file = event.target.files[0];
+    event.target.value = '';
+    if (!file) return;
+    try {
+      const { group, values } = await readSection(file, groups, images);
+      store.replace({ ...store.get(), ...values });
+      panel.showGroup(group.id);
+      toast(t('Раздел «{name}» применён. Можно отменить.', { name: group.title }));
+    } catch {
+      toast(t('Не удалось применить раздел. Проверь, что файл сохранён в HUD Studio и содержит все картинки и видео.'));
+    }
+  });
   $('resetAll').addEventListener('click', () => {
     closeFileMenu();
     if (window.confirm(t('Вернуть весь худ к обычному виду Dota? Это можно будет отменить кнопкой «Отменить».'))) store.replace({ ...defaults });
@@ -382,7 +410,39 @@ async function start() {
   $('pvAlt').addEventListener('change', (e) => stage.classList.toggle('alt-held', e.target.checked));
   $('pvColorblind').addEventListener('change', (e) => stage.classList.toggle('colorblind-on', e.target.checked));
   $('pvAghs').addEventListener('change', (e) => stage.classList.toggle('aghs-on', e.target.checked));
-  $('pvNoItems').addEventListener('change', (e) => stage.classList.toggle('no-items', e.target.checked));
+  function previewStates() {
+    stage.dataset.pips = $('pvPips').value;
+    stage.dataset.abilities = $('pvAbilities').value;
+    stage.classList.toggle('no-items', $('pvInventory').value === 'empty');
+    stage.classList.toggle('full-items', $('pvInventory').value === 'full');
+  }
+  $('pvPips').addEventListener('change', () => {
+    previewStates();
+    setScene('tree', true);
+  });
+  for (const id of ['pvAbilities', 'pvInventory']) $(id).addEventListener('change', previewStates);
+  previewStates();
+  function showReadyFlash(prefix) {
+    const values = comparing ? defaults : store.get();
+    const custom = values[`${prefix}.readyGlow`].on;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const frames = custom || reducedMotion
+      ? [{ opacity: 1 }, { opacity: 0 }]
+      : [{ opacity: 1, transform: 'translate(-65%, 28%)' }, { opacity: 0, transform: 'translate(65%, -28%)' }];
+    for (const effect of stage.querySelectorAll(`[data-ready="${prefix}"]`)) {
+      effect.getAnimations().forEach((animation) => animation.cancel());
+      const duration = parseFloat(getComputedStyle(effect).getPropertyValue('--ready-time')) * 1000;
+      effect.animate(frames, { duration, easing: 'ease-out' });
+    }
+  }
+  $('pvShield').addEventListener('change', (event) => { stage.dataset.shield = event.target.value; });
+  $('pvLowHealth').addEventListener('change', (event) => stage.classList.toggle('low-health-on', event.target.checked));
+  $('pvReadyFlash').addEventListener('click', () => {
+    $('pvAbilities').value = 'ready';
+    previewStates();
+    showReadyFlash('ab');
+    if ($('pvInventory').value !== 'empty') showReadyFlash('inv');
+  });
   $('pvHp').addEventListener('input', refreshStage);
   $('pvMp').addEventListener('input', refreshStage);
   $('pvRatio').addEventListener('change', () => view.refit());

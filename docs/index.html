@@ -75,8 +75,12 @@
       <button id="exportFile" type="button"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-save"/></svg>Сохранить проект в файл</button>
       <button id="importFile" type="button"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-upload_file"/></svg>Открыть проект из файла</button>
       <hr>
+      <button id="exportSection" type="button"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-save"/></svg>Сохранить текущий раздел в файл</button>
+      <button id="importSection" type="button"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-upload_file"/></svg>Применить раздел из файла</button>
+      <hr>
       <button id="resetAll" type="button" class="danger"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-restart_alt"/></svg>Сбросить весь худ</button>
     </div>
+    <input id="sectionInput" type="file" accept=".json,application/json" hidden>
     <input id="importInput" type="file" accept=".json,application/json" hidden>
   </div>
   <div class="seg lang-switch" role="group" aria-label="Язык сайта">
@@ -133,7 +137,38 @@
           <label class="line check"><input id="pvColorblind" type="checkbox"><span>Режим цветовой слепоты</span></label>
           <label class="line check"><input id="pvAlt" type="checkbox"><span>Зажат Alt: полоски героев сверху</span></label>
           <label class="line check"><input id="pvAghs" type="checkbox"><span>У героя есть аганим и осколок</span></label>
-          <label class="line check"><input id="pvNoItems" type="checkbox"><span>Инвентарь без предметов</span></label>
+          <label class="line"><span>Метки атрибутов</span>
+            <select id="pvPips">
+              <option value="full">Все взяты</option>
+              <option value="partial">Часть взята</option>
+              <option value="empty">Все пустые</option>
+            </select>
+          </label>
+          <label class="line"><span>Способности</span>
+            <select id="pvAbilities">
+              <option value="mixed">Пример боя</option>
+              <option value="ready">Готовы</option>
+              <option value="cooldown">Перезарядка</option>
+              <option value="no-mana">Нет маны</option>
+            </select>
+          </label>
+          <label class="line"><span>Инвентарь</span>
+            <select id="pvInventory">
+              <option value="sample">Пример набора</option>
+              <option value="empty">Пустой</option>
+              <option value="full">Полный</option>
+            </select>
+          </label>
+          <label class="line"><span>Щит</span>
+            <select id="pvShield">
+              <option value="">Без щита</option>
+              <option value="All">Общий щит</option>
+              <option value="Physical">Физический щит</option>
+              <option value="Magic">Магический щит</option>
+            </select>
+          </label>
+          <label class="line check"><input id="pvLowHealth" type="checkbox"><span>Низкое ХП в боковом списке героев</span></label>
+          <button id="pvReadyFlash" type="button">Проверить вспышку</button>
           <button id="pvBg" type="button"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-add_photo_alternate"/></svg>Свой скриншот на фон</button>
           <input id="pvBgFile" type="file" accept="image/*" hidden>
         </div>

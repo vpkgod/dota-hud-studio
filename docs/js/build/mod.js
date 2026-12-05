@@ -3,6 +3,7 @@ import { generateCompact, imageGamePath, imagesUsed, layoutsUsed, replacedTextur
 import { decodePng } from './png.js';
 import { resizeRgba } from './resize.js';
 import { compileStyle, compileTexture } from './resource.js';
+import { REPORT_PATH, buildReport } from './report.js';
 import { packVpk } from './vpk.js';
 
 export const MIN_SLOT = 2;
@@ -23,9 +24,10 @@ const isWebm = (bytes) => bytes && bytes.length > 4 && WEBM_MAGIC.every((b, i) =
  * sizes — { путь PNG игры: [ширина, высота] }: подменённый файл игры встаёт в размер оригинала.
  * loadVideo(id) → Uint8Array с webm; loadLayout(путь без расширения) → готовый vxml_c (его собирает
  * python3 -m hudstudio.layout: в браузере разметку не скомпилировать).
+ * info — { game, layout, builtAt, userAgent } для текстового отчёта hudstudio_info.txt внутри мода.
  * Возвращает { name, bytes, files: [{ path, size }] }.
  */
-export async function buildMod({ controls, values, slot, loadStyle, loadPng, loadVideo, loadLayout, sizes = {} }) {
+export async function buildMod({ controls, values, slot, loadStyle, loadPng, loadVideo, loadLayout, sizes = {}, info = {} }) {
   if (!validSlot(slot)) throw new BuildError(`Номер файла должен быть от ${MIN_SLOT} до ${MAX_SLOT}.`);
   const rules = generateCompact(controls, values);
   const replaced = replacedTextures(controls, values);
@@ -74,6 +76,9 @@ export async function buildMod({ controls, values, slot, loadStyle, loadPng, loa
   for (const path of layoutsUsed(controls, values)) {
     files.push({ path: `${path}.vxml_c`, data: await loadLayout(path) });
   }
+  const listed = files.map((f) => ({ path: f.path, size: f.data.length }));
+  const report = buildReport({ ...info, controls, values, files: listed, rules, slot, name: vpkName(slot) });
+  files.push({ path: REPORT_PATH, data: new TextEncoder().encode(report) });
   const bytes = packVpk(files);
   return { name: vpkName(slot), bytes, files: files.map((f) => ({ path: f.path, size: f.data.length })) };
 }

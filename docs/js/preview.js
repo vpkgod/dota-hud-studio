@@ -39,7 +39,20 @@ function controlVars(control, value, imageUrl) {
     case 'offset': return { [`--${v}`]: `translate(${value.x}px,${value.y}px)` };
     case 'image': return imageVars(control, value, imageUrl);
     case 'outline': return { [`--${v}`]: outlineCss(value, control.preview_off) };
-    case 'glow': return { [`--${v}`]: value.on ? `0 0 ${value.w * 2}px ${value.w}px ${value.c}` : 'none' };
+    case 'glow': {
+      const target = control.emit[0];
+      if (target?.edge_width) {
+        return {
+          [`--${v}`]: value.on ? `linear-gradient(to right, transparent ${100 - value.w * 1.5}%, ${value.c})` : 'none',
+          [`--${v}-color`]: value.on ? value.c : 'transparent',
+          [`--${v}-on`]: value.on ? 1 : 0,
+        };
+      }
+      const inset = target?.inset ? 'inset ' : '';
+      const vars = { [`--${v}`]: value.on ? `${inset}0 0 ${value.w * 2}px ${value.w}px ${value.c}` : 'none' };
+      if (target?.ready_flash) vars[`--${v}-on`] = value.on ? 1 : 0;
+      return vars;
+    }
     // Видео вместо героя: в игре модель героя и затемнение под цифрами прячутся (см. cat_hud.portrait_video).
     case 'video': return {
       [`--${v}`]: value ? 'block' : 'none', [`--${v}-hide`]: value ? 'none' : 'block',
@@ -144,12 +157,14 @@ function levelPips({ max, have }) {
 function abilityButtons(assets) {
   const keys = ['Q', 'W', '', 'R'];
   return assets.spells.map((src, i) => `
-    <div class="ab-slot">
+    <div class="ab-slot ${i === 1 ? 'sample-cooldown' : ''} ${keys[i] ? 'castable' : ''}">
       <div class="ab-btn" data-c="ab.size">
         ${iconImg(src, 'ab-img')}
         <i class="ab-bevel" data-c="ab.bevelImg">${img('ab.bevelImg')}</i>
-        <i class="ab-cd ${i === 1 ? 'show' : ''}" data-c="ab.cdColor" style="--cd-done:18%"></i>
-        ${i === 1 ? '<b class="ab-cdtext" data-c="ab.cd">58</b>' : ''}
+        ${keys[i] ? `<i class="ab-no-mana" data-c="ab.noMana"></i>
+        <i class="ab-cd" data-c="ab.cdColor" style="--cd-done:${[48, 18, 0, 69][i]}%"></i>
+        <b class="ab-cdtext" data-c="ab.cd">${[5, 58, 0, 12][i]}</b>
+        <i class="ready-effect" data-ready="ab" data-c="ab.readyGlow"></i>` : ''}
         ${keys[i] ? `<b class="hot" data-c="ab.hotkey">${keys[i]}</b>` : ''}
         <b class="ab-mana" data-c="ab.mana">${[110, 120, 0, 150][i] || ''}</b>
       </div>
@@ -162,9 +177,9 @@ function inventorySlots(items) {
   return keys.map((key, i) => `
     <div class="slot" data-c="inv.slotW">
       <i class="well" data-c="inv.well">${img('inv.well')}</i>
-      ${i < 5 ? iconImg(items[i], 'item') : ''}
+      ${iconImg(items[i], i < 5 ? 'item' : 'item full-only')}
       ${i === 2 ? '<b class="charges" data-c="inv.charges">3</b>' : ''}
-      ${i === 1 ? '<b class="itemcd" data-c="inv.cd">22</b>' : ''}
+      ${i === 1 ? '<b class="itemcd" data-c="inv.cd">22</b><i class="ready-effect" data-ready="inv" data-c="inv.readyGlow"></i>' : ''}
       <b class="hot small" data-c="ab.hotkey">${key}</b>
     </div>`).join('');
 }
@@ -288,9 +303,25 @@ function buffRow(assets) {
 function bar(kind, fill, track, label, regen, regenText, textId) {
   return `
     <div class="bar ${kind}" data-c="${fill}">
-      <i class="bar-l">${img(`${kind}.fillImg`)}</i><i class="bar-r" data-c="${track}"></i>
+      <i class="bar-l">${img(`${kind}.fillImg`)}${kind === 'hp' ? '<i class="hp-edge" data-c="hp.edge"></i>' : ''}</i><i class="bar-r" data-c="${track}"></i>
       <b class="bar-val mono" data-c="${label}" id="${textId}"></b><em class="regen" data-c="${regen}">${regenText}</em>
     </div>`;
+}
+
+function shields() {
+  return ['All', 'Physical', 'Magic'].map((kind) => `
+    <div class="health-shield" data-shield-kind="${kind}" data-c="shield${kind}.height">
+      <i data-c="shield${kind}.fill"></i>
+      <b class="mono">320</b>
+    </div>`).join('');
+}
+
+function lowHealthPortrait(assets) {
+  return `<div class="low-health-portrait" data-tab="bars">
+    <div class="low-health-frame" data-c="hp.lowGlow">${iconImg(assets.hero)}</div>
+    <div class="low-health-bar" data-c="hp.lowFill"><i></i></div>
+    <div class="low-mana-bar"></div>
+  </div>`;
 }
 
 function statRows(ui) {
@@ -341,6 +372,7 @@ function centerPanel(assets) {
       <i class="por-badge" data-tab="por" style="background-image:url('${game(ui.heroBadge)}')"></i>
 
       <div class="bars" data-b="bars" data-tab="bars">
+        ${shields()}
         ${bar('hp', 'hp.fill', 'hp.track', 'hp.label', 'hp.regen', '+14.2', 'hpText')}
         ${bar('mp', 'mp.fill', 'mp.track', 'mp.label', 'mp.regen', '+6.8', 'mpText')}
       </div>
@@ -365,7 +397,7 @@ function centerPanel(assets) {
         <div class="inv-over" data-c="inv.image">${img('inv.image')}</div>
         <div class="inv-grid">${inventorySlots(assets.items)}</div>
         <div class="backpack">${assets.items.slice(15, 18).map((src, i) => `
-          <div class="pack" data-c="inv.packSlot">${img('inv.packSlot')}<i class="pack-shade"></i>${i < 2 ? iconImg(src, 'item') : ''}</div>`).join('')}</div>
+          <div class="pack" data-c="inv.packSlot">${img('inv.packSlot')}<i class="pack-shade"></i>${iconImg(src, i < 2 ? 'item' : 'item full-only')}</div>`).join('')}</div>
       </div>
 
       <div class="flare-r" data-tab="por" data-c="por.right">${img('por.right')}</div>
@@ -373,7 +405,8 @@ function centerPanel(assets) {
         <div class="madstone"><b>3</b><small>/10</small></div>
         <div class="round neutral" data-c="inv.neutral">${img('inv.neutral')}${iconImg(assets.items[6], 'round-item')}</div>
         <div class="round tp" data-c="inv.tp">${img('inv.tp')}${iconImg(assets.items[7], 'round-item')}
-          <b class="hot small" data-c="ab.hotkey">T</b><b class="round-count">2</b></div>
+          <b class="hot small" data-c="ab.hotkey">T</b><b class="round-count">2</b>
+          <i class="ready-effect" data-ready="inv" data-c="inv.readyGlow"></i></div>
       </div>
     </div>`;
 }
@@ -416,6 +449,7 @@ export function renderStage(stage, assets) {
   <div class="world" style="background-image:url('${asset('img/world.jpg?v=3')}')"></div>
   <div class="hud">
     ${topBar(assets)}
+    ${lowHealthPortrait(assets)}
     <div class="bottom-hud">
       ${minimap(assets)}
       ${buffRow(assets)}

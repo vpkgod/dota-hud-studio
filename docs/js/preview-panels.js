@@ -39,8 +39,9 @@ const levelBadge = (talent, index) => `
  * клик по кнопке — закреплённая ветка «Выберите талант», доступный выбор мигает.
  */
 export function treePanel() {
-  const pips = (id) => Array.from({ length: STAT_PIPS }, () =>
-    `<i class="tree-stat-pip" data-c="${id}">${img(id)}</i>`).join('');
+  const pip = (id, state) => `<i class="${state}" data-c="${id}">${img(id)}</i>`;
+  const pips = Array.from({ length: STAT_PIPS }, (_, index) =>
+    `<i class="tree-stat-pip ${index < 3 ? 'allocated' : ''}">${pip('tree.statPipOn', 'filled')}${pip('tree.statPipOff', 'empty')}</i>`).join('');
   return `
     <div class="tree" data-b="tree" data-tab="tree">
       <div class="tree-center">
@@ -53,8 +54,7 @@ export function treePanel() {
       </div>
       <div class="tree-stat" data-c="tree.stat">${img('tree.stat')}
         <span>${t('+2 ко всем атрибутам')}</span>
-        <span class="tree-stat-pips filled">${pips('tree.statPipOn')}</span>
-        <span class="tree-stat-pips empty">${pips('tree.statPipOff')}</span>
+        <span class="tree-stat-pips">${pips}</span>
       </div>
     </div>`;
 }
