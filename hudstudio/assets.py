@@ -22,6 +22,7 @@ DIRS = ["panorama/styles/hud/", "panorama/styles/dota_ui_shop_item", "panorama/l
         "panorama/images/hud/facets/innate_"]
 # Мелочи для превью: таймеры и скан у мини-карты, значки курьера, атрибутов и защиты выкупа.
 PREVIEW_EXTRAS = [
+    "panorama/images/rank_tier_icons/",
     "panorama/layout/dota_hud_roshan_timer", "panorama/layout/dota_hud_tormentor_timer", "panorama/layout/dota_hud_radar_button",
     "panorama/styles/dota_hud_roshan_timer", "panorama/styles/dota_hud_tormentor_timer", "panorama/styles/dota_hud_radar_button",
     "panorama/images/control_icons/24px/couriers", "panorama/images/control_icons/24px/speed_boost",
@@ -83,7 +84,7 @@ PREVIEW_UI = {
     "madstone": _HUD + "neutral_currency_icon_png.png",
 }
 # Меняется, когда программе нужны новые файлы игры: кэш тогда распаковывается заново.
-CACHE_VERSION = "9"
+CACHE_VERSION = "10"
 # Разделы магазина из scripts/shops.txt — так, как они стоят на вкладках «Основные» и «Улучшения».
 SHOP_SECTIONS = {
     "basics": [["consumables", "Расходники"], ["attributes", "Атрибуты"], ["weapons_armor", "Снаряжение"],

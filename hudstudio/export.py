@@ -83,10 +83,11 @@ def _write_images(cache_root: Path, site: Path, extra=()) -> None:
         shutil.copyfile(source, target)
 
 
-def _write_catalog(cfg: Config, site: Path, shop=None) -> None:
+def _write_catalog(cfg: Config, site: Path, shop=None, game=None) -> None:
+    """game сохраняет сборку уже выгруженных стилей при добавлении настроек без обновления всей игры."""
     sizes = {rel: png_size(site / "game" / rel) for rel in originals()}
     data = {"areas": catalog.AREAS, "groups": catalog.groups(), "preview": {**preview_manifest(), "shop": shop or {}},
-            "styles": style_files(), "game": _game_version(cfg), "sizes": sizes}
+            "styles": style_files(), "game": _game_version(cfg) if game is None else game, "sizes": sizes}
     target = site / "data/catalog.json"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), "utf8")

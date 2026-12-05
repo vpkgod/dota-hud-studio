@@ -7,7 +7,7 @@ import { BuildError, buildMod, vpkName } from '../../docs/js/build/mod.js';
 import { decodePng } from '../../docs/js/build/png.js';
 import { compileStyle, compileTexture } from '../../docs/js/build/resource.js';
 import { packVpk } from '../../docs/js/build/vpk.js';
-import { blocks, controls, read } from './helpers.mjs';
+import { blocks, controls, read, readJson } from './helpers.mjs';
 
 const text = (bytes) => new TextDecoder().decode(bytes);
 
@@ -186,4 +186,32 @@ test('в мод кладётся отчёт: версия игры, изменё
   assert.ok(report.includes('/* hud/dota_hud_health_mana.css */'));
   assert.ok(report.includes('.Reborn #HealthLabel{color: #ff0000;}'));
   assert.ok(report.includes('{"hp.label":"#ff0000","por.video":'));
+});
+
+
+test('ранги: все медали, маленькие версии и звёзды сохраняют размеры оригиналов', async () => {
+  const ranks = controls().filter((c) => c.id.startsWith('rank.'));
+  const root = 'panorama/images/rank_tier_icons/';
+  const expected = [
+    ...Array.from({ length: 9 }, (_, n) => [`rank${n}_psd`, `mini/rank${n}_psd`]).flat(),
+    ...['8', '8a', '8b', '8c'].map((n) => `rank${n}_mini_psd`),
+    ...['8a', '8b', '8c', '8inactive'].map((n) => `rank${n}_psd`),
+    ...Array.from({ length: 7 }, (_, n) => `pip${n + 1}_psd`), 'star_yellow_png', 'star_shadow_png',
+  ].map((p) => `${root}${p}.vtex_c`).sort();
+  const image = { id: 'a'.repeat(16), fit: 'stretch', opacity: 1 };
+  const sizes = readJson('docs/data/catalog.json').sizes;
+  const result = await buildMod({
+    controls: controls(), values: Object.fromEntries(ranks.map((c) => [c.id, image])), slot: 79, sizes,
+    loadPng: async () => read('tests/fixtures/tiny.png'),
+    loadStyle: async () => { throw new Error('Rank replacements must not load HUD styles'); },
+    loadLayout: async () => { throw new Error('Rank replacements must not load HUD layouts'); },
+  });
+  const files = unpackVpk(result.bytes);
+  assert.deepEqual(Object.keys(files).filter((p) => p !== 'hudstudio/info.txt').sort(), expected);
+  for (const path of expected) {
+    const data = blocks(files[path]).DATA;
+    const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
+    assert.deepEqual([view.getUint16(20, true), view.getUint16(22, true)],
+      sizes[path.replace('.vtex_c', '.png')], path);
+  }
 });

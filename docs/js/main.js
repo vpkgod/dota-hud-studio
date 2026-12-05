@@ -4,6 +4,7 @@ import { isColorPopOpen } from './colorpop.js';
 import { debounce } from './dom.js';
 import { createExporter } from './exporter.js';
 import { createImageStore, fileToPng } from './images.js';
+import { shapeImage } from './image-shape.js';
 import { fileToWebm, VideoError } from './video.js';
 import { MAX_VIDEO_BYTES } from './build/mod.js';
 import { startMotion } from './motion.js';
@@ -28,9 +29,9 @@ const PANEL_MAX = 820;
 const PART_BLOCK = {
   bars: '.bars', ab: '.abilities', talents: '.abilities', inv: '.inv', por: '.por',
   minimap: '.mm-block', shop: '.shop', launch: '.launch', top: '.topbar', buffs: '.buffs',
-  tree: '.tree', board: '.board',
+  tree: '.tree', board: '.board', ranks: '.rank-gallery',
 };
-const SCENES = ['game', 'shop', 'tree', 'board'];
+const SCENES = ['game', 'shop', 'tree', 'board', 'ranks'];
 
 function toast(message) {
   const node = $('toast');
@@ -202,6 +203,15 @@ async function start() {
     long: t('Гифка длиннее 15 секунд: возьми покороче.'),
   };
 
+  async function shape(control, value) {
+    try {
+      return await images.add(await shapeImage(images.url(value.id), `game/${control.shape}`));
+    } catch {
+      toast(t('Не получилось подогнать картинку по форме медали. Попробуй ещё раз.'));
+      return null;
+    }
+  }
+
   /** Файл человека → webm в хранилище: { id, w, h } или null (ошибку уже показали). */
   async function uploadVideo(file, onProgress) {
     try {
@@ -267,7 +277,7 @@ async function start() {
   const panel = createPanel({
     root: $('panel'), store, areas, groups,
     tools: {
-      upload, uploads: images.uploads, imageUrl: images.url, applyTheme, uploadVideo, videoUrl: images.url, originalSize: (path) => data.sizes?.[path] || null,
+      upload, uploads: images.uploads, imageUrl: images.url, applyTheme, uploadVideo, videoUrl: images.url, shape, originalSize: (path) => data.sizes?.[path] || null,
       tint: tinter.tintOne, untinted: tinter.untinted, tintAll: tinter.tintAll, untintAll: tinter.untintAll,
     },
     onHover: hint,

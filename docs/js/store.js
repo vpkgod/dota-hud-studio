@@ -24,7 +24,9 @@ export function createStore(initial, defaults) {
     subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
     set(id, value) {
       const now = Date.now();
-      if (id !== lastId || now - lastTime > MERGE_MS) remember();
+      // Замена файла — отдельное действие, даже если загрузка и обработка идут быстрее полусекунды.
+      const changedFile = value?.id && value.id !== values[id]?.id;
+      if (changedFile || id !== lastId || now - lastTime > MERGE_MS) remember();
       lastId = id;
       lastTime = now;
       values = { ...values, [id]: value };

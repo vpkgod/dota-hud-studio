@@ -189,6 +189,7 @@ const FITS = [['stretch', t('Растянуть')], ['cover', t('Заполни�
  */
 function imageWidget(control, value, change, tools) {
   let current = value;
+  let shaping = false;
   const node = h('div', { class: 'image' });
   const emit = (next) => { current = next; change(next); render(); };
   const sourceUrl = () => {
@@ -201,6 +202,18 @@ function imageWidget(control, value, change, tools) {
     if (!file) return;
     const id = await tools.upload(file);
     if (id) emit(placed(id));
+  }
+
+  async function shape() {
+    const from = current;
+    if (!from || shaping) return;
+    shaping = true;
+    render();
+    const id = await tools.shape(control, from);
+    shaping = false;
+    // За время обработки человек мог отменить правку или выбрать другую картинку.
+    if (current === from && node.isConnected && id) emit(placed(id));
+    else render();
   }
 
   function chooseFile() {
@@ -296,6 +309,8 @@ function imageWidget(control, value, change, tools) {
     const actions = h('div', { class: 'image-actions' },
       button('ghost', current ? t('Заменить') : t('Загрузить свою'), chooseFile),
       canTint ? button('ghost', t('Перекрасить'), () => tools.tint(control, current, DEFAULT_TINT, emit), { title: t('Задать картинке свой цвет, сохранив её рисунок') }) : null,
+      current && control.shape ? button('ghost', shaping ? t('Подгоняю…') : t('По форме медали'), shape,
+        { disabled: shaping, title: t('Растянуть картинку по силуэту оригинальной медали и убрать всё за её краями') }) : null,
       current ? button('link', t('вернуть оригинал'), () => emit(null)) : null);
     const side = [actions, originals(), sizeNote()].filter(Boolean);
     const tuning = [];

@@ -442,6 +442,17 @@
 .stage[data-pips="empty"] .tree-stat-pip .empty,
 .tree-empty-pips .tree-stat-pip .empty { display: block; }
 
+/* Галерея медалей: слои медали и звёзд повторяют ui_rank_badge.xml. */
+.rank-gallery { display: none; position: absolute; inset: 110px 170px 170px; z-index: 20; padding: 28px; background: #101923f5; color: #eee; border-radius: 16px; overflow: auto; font-family: Radiance, sans-serif; }
+.ranks-open .rank-gallery { display: block; }
+.rank-gallery h2 { margin: 0 0 12px; font-size: 24px; font-weight: 500; }
+.rank-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; margin-bottom: 20px; }
+.rank-card { text-align: center; font-size: 19px; cursor: pointer; }
+.rank-picture { position: relative; width: 132px; height: 132px; margin: auto; }
+.rank-card span { display: block; margin-top: 4px; }
+.rank-stars { display: flex; gap: 32px; }
+.rank-stars .rank-picture { width: 48px; height: 48px; }
+
 /* Таблица по Tab: dota_hud_scoreboard.css. Колонки строкой слева направо: слот 48, имя 8+288, таланты 65 (−10/−10),
    уровень 2+48, золото 13+90, У 13+35, С 35, П 35, ульта 40, жалобы 120 — всего 820. Шапка 32, строка 68 через 70. */
 .board { position: absolute; left: 0; top: 54px; width: 820px; height: 810px; display: none; opacity: var(--board-opacity); transform: var(--board-offset) scale(var(--board-scale)); transform-origin: top left; z-index: 10; }
