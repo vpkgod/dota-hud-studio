@@ -9,7 +9,7 @@ import { t } from './i18n.js';
 const THEME_COLORS = ['#e53935', '#ff8a3c', '#f4c653', '#58c322', '#1fd6a6', '#22a7f0', '#7a5cff'];
 const settingsWord = (n) => `${n} ${plural(n, t('настройка'), t('настройки'), t('настроек'))}`;
 
-export function createPanel({ root, store, areas, groups, tools, onHover, onView }) {
+export function createPanel({ root, store, areas, groups, tools, onHover, onView, onSelectItem, onItemTabChange }) {
   const all = groups.flatMap((g) => g.controls);
   const groupById = Object.fromEntries(groups.map((g) => [g.id, g]));
   const groupOf = Object.fromEntries(groups.flatMap((g) => g.controls.map((c) => [c.id, g])));
@@ -21,6 +21,11 @@ export function createPanel({ root, store, areas, groups, tools, onHover, onView
   let counters = [];       // функции, обновляющие счётчики и кнопки сброса на странице
   let listedChanges = '';  // какие настройки показаны на странице «Изменения»
   let bulkFill = DEFAULT_TINT.fill;
+  let selectedItem = groups.find((g) => g.id === 'items')?.controls[0];
+  let itemQuery = '';
+  let itemTab = 'basics';
+  let itemsApi = null;
+  let itemsCache = null;
 
   const body = h('div', { class: 'panel-body' });
   root.replaceChildren(body);
@@ -104,6 +109,7 @@ export function createPanel({ root, store, areas, groups, tools, onHover, onView
   }
 
   function renderGroup(group) {
+    if (group.id === 'items') return renderItems(group);
     const names = subNames(group);
     const jump = (name) => {
       collapsed.delete(`${group.id}/${name}`);
@@ -132,6 +138,154 @@ export function createPanel({ root, store, areas, groups, tools, onHover, onView
     return [head, ...(group.id === 'global' ? quickStart() : []), ...subs];
   }
 
+  function renderItems(group) {
+    if (itemsCache) {
+      itemsApi = itemsCache.api;
+      rows = itemsCache.rows;
+      counters = itemsCache.counters;
+      itemsCache.sync();
+      return itemsCache.nodes;
+    }
+    const localRows = new Map();
+    const localCounters = [];
+    rows = localRows;
+    counters = localCounters;
+    const search = h('input', { type: 'search', class: 'item-search', value: itemQuery,
+      placeholder: t('Найти предмет по названию или имени файла'), 'aria-label': t('Поиск предметов') });
+    const list = h('div', { class: 'item-picker', role: 'group', 'aria-label': t('Иконки предметов') });
+    const count = h('p', { class: 'note', role: 'status' });
+    const editor = h('div', { class: 'item-editor' });
+    const cards = new Map();
+    const controlById = new Map(group.controls.map((c) => [c.id, c]));
+    const origUrls = new Map(group.controls.map((c) => [c.id, new URL(`game/${c.preview}`, document.baseURI).href]));
+    let previewImg = null;
+    let activeCard = null;
+    const tabs = [['basics', t('Основные')], ['upgrades', t('Улучшения')]].map(([id, label]) =>
+      button('chip', label, () => {
+        itemTab = id;
+        search.value = '';
+        filter();
+        onItemTabChange?.(id);
+      }, { data: { shopTab: id } }));
+
+    list.addEventListener('click', (event) => {
+      const btn = event.target.closest('.item-choice');
+      const control = btn && controlById.get(btn.dataset.itemId);
+      if (control) choose(control);
+    });
+
+    const syncSelectedPreview = () => {
+      if (!previewImg || !selectedItem) return;
+      const value = store.get()[selectedItem.id];
+      const src = value ? tools.imageUrl(value.id) : origUrls.get(selectedItem.id);
+      if (previewImg.src !== src) previewImg.src = src;
+    };
+
+    const choose = (control, { notify = true, pulse = false, scrollCard = false } = {}) => {
+      selectedItem = control;
+      localRows.clear();
+      const origUrl = origUrls.get(control.id);
+      const value = store.get()[control.id];
+      const currUrl = value ? tools.imageUrl(value.id) : origUrl;
+      previewImg = h('img', { src: currUrl, alt: control.label, draggable: 'false', decoding: 'async' });
+      const compareCard = h('div', { class: 'item-compare-card' },
+        h('figure', {}, h('figcaption', { text: t('Как в игре') }), h('img', { src: origUrl, alt: control.label, draggable: 'false', decoding: 'async' })),
+        h('span', { class: 'item-compare-arrow', text: '→', 'aria-hidden': 'true' }),
+        h('figure', {}, h('figcaption', { text: t('Сейчас') }), previewImg),
+      );
+      editor.replaceChildren(compareCard, row(control));
+      if (pulse) {
+        editor.classList.remove('flash');
+        requestAnimationFrame(() => editor.classList.add('flash'));
+      }
+      if (notify) onSelectItem?.(control);
+      if (activeCard) activeCard.setAttribute('aria-pressed', 'false');
+      activeCard = cards.get(control.id)?.node || null;
+      if (activeCard) {
+        activeCard.setAttribute('aria-pressed', 'true');
+        if (scrollCard) activeCard.scrollIntoView({ block: 'nearest' });
+      }
+    };
+    function filter() {
+      itemQuery = search.value;
+      const words = itemQuery.toLowerCase().split(/\s+/).filter(Boolean);
+      const found = group.controls.filter((c) => words.length
+        ? words.every((word) => c.search.toLowerCase().includes(word))
+        : c.shop_tab === itemTab);
+      tabs.forEach((tab) => tab.setAttribute('aria-pressed', String(!words.length && tab.dataset.shopTab === itemTab)));
+      list.scrollTop = 0;
+      count.textContent = found.length ? t('Предметов: {n}', { n: found.length }) : t('Ничего не нашлось');
+      cards.clear();
+      activeCard = null;
+      const values = store.get();
+      const frag = document.createDocumentFragment();
+      for (const control of found) {
+        const value = values[control.id];
+        const isSel = selectedItem?.id === control.id;
+        const src = value ? tools.imageUrl(value.id) : origUrls.get(control.id);
+        const img = h('img', { src, alt: '', loading: 'lazy', decoding: 'async' });
+        const node = h('button', {
+          type: 'button',
+          class: value ? 'item-choice has-changes' : 'item-choice',
+          title: control.preview,
+          'aria-pressed': String(isSel),
+          data: { itemId: control.id },
+        }, img, h('span', { text: control.label }));
+        if (isSel) activeCard = node;
+        cards.set(control.id, { node, img, control });
+        frag.append(node);
+      }
+      list.replaceChildren(frag);
+    }
+    function updateCards() {
+      syncSelectedPreview();
+      const values = store.get();
+      cards.forEach(({ node, img }, id) => {
+        const value = values[id];
+        node.classList.toggle('has-changes', Boolean(value));
+        const src = value ? tools.imageUrl(value.id) : origUrls.get(id);
+        if (img.src !== src) img.src = src;
+      });
+    }
+    localCounters.push(updateCards);
+    search.addEventListener('input', filter);
+    filter();
+    if (selectedItem) choose(selectedItem, { notify: true });
+    itemsApi = {
+      setTab(tab) {
+        if (tab !== 'basics' && tab !== 'upgrades') return;
+        itemTab = tab;
+        if (search.value) search.value = '';
+        filter();
+      },
+      pick(controlId) {
+        const control = controlById.get(controlId);
+        if (!control) return;
+        if (control.shop_tab && (itemTab !== control.shop_tab || search.value)) {
+          itemTab = control.shop_tab;
+          search.value = '';
+          filter();
+        }
+        choose(control, { notify: false, pulse: true, scrollCard: true });
+        if (root.scrollTop > 0) root.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+    };
+    const nodes = [h('header', { class: 'page-head' },
+      h('div', { class: 'title-row' }, h('h1', { text: group.title }), changeTools(group.controls, t('сбросить весь раздел'))),
+      h('p', { class: 'lead', text: group.about }),
+      h('p', { class: 'note', text: t('PNG, JPG, WebP и GIF. Из GIF берётся первый кадр; анимация иконок пока не поддерживается.') })),
+      editor, search, h('div', { class: 'chips item-tabs' }, tabs), count, list];
+    itemsCache = {
+      nodes, api: itemsApi, rows: localRows, counters: localCounters,
+      sync() {
+        const values = store.get();
+        localRows.forEach((made, id) => made.sync(values[id]));
+        localCounters.forEach((update) => update());
+      },
+    };
+    return nodes;
+  }
+
   function renderChanges() {
     const changed = all.filter(isChanged);
     listedChanges = changed.map((c) => c.id).join();
@@ -157,7 +311,7 @@ export function createPanel({ root, store, areas, groups, tools, onHover, onView
   function renderSearch(query) {
     const words = query.toLowerCase().split(/\s+/).filter(Boolean);
     const found = all.filter((c) => {
-      const text = `${groupOf[c.id].title} ${c.sub} ${c.label} ${c.hint || ''}`.toLowerCase();
+      const text = `${groupOf[c.id].title} ${c.sub} ${c.label} ${c.hint || ''} ${c.search || ''}`.toLowerCase();
       return words.every((w) => text.includes(w));
     });
     const head = h('header', { class: 'page-head' },
@@ -177,6 +331,7 @@ export function createPanel({ root, store, areas, groups, tools, onHover, onView
   function render() {
     rows = new Map();
     counters = [];
+    itemsApi = null;
     let nodes;
     if (view.kind === 'changes') nodes = renderChanges();
     else if (view.kind === 'search') nodes = renderSearch(view.query);
@@ -191,8 +346,7 @@ export function createPanel({ root, store, areas, groups, tools, onHover, onView
     root.scrollTop = keepScroll ? top : 0;
     if (!keepScroll) {
       body.classList.remove('enter');
-      void body.offsetWidth;
-      body.classList.add('enter');
+      requestAnimationFrame(() => body.classList.add('enter'));
     }
     onView(view);
   }
@@ -226,9 +380,18 @@ export function createPanel({ root, store, areas, groups, tools, onHover, onView
     refresh,
     view: () => view,
     showGroup(id, controlId) {
+      if (id === 'items' && controlId) {
+        selectedItem = groupById.items.controls.find((c) => c.id === controlId) || selectedItem;
+        if (view.kind === 'group' && view.id === id && itemsApi) {
+          itemsApi.pick(controlId);
+          return;
+        }
+      }
       if (view.kind !== 'group' || view.id !== id) show({ kind: 'group', id });
-      if (controlId) flash(controlId);
+      if (id === 'items' && controlId && itemsApi) itemsApi.pick(controlId);
+      else if (controlId) flash(controlId);
     },
+    setItemTab(tab) { itemsApi?.setTab(tab); },
     showChanges: () => show({ kind: 'changes' }),
     showSearch: (query) => show({ kind: 'search', query }),
     changedCount: () => all.filter(isChanged).length,

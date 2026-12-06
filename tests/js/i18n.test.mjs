@@ -34,7 +34,10 @@ function catalogStrings() {
   const out = data.areas.map((a) => a.title);
   data.groups.forEach((g) => {
     out.push(g.title, g.about);
-    g.controls.forEach((c) => out.push(c.label, c.sub, c.hint));
+    g.controls.forEach((c) => {
+      if (c.item_icon) assert.ok(c.english && !CYRILLIC.test(c.english), c.id);
+      out.push(c.item_icon ? c.english : c.label, c.sub, c.hint);
+    });
   });
   const shop = data.preview.shop || {};
   ['basics', 'upgrades', 'guide'].forEach((k) => (shop[k] || []).forEach((s) => out.push(s.title)));

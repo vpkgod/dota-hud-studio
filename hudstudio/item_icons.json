@@ -1,0 +1,1118 @@
+[
+  {
+    "path": "panorama/images/items/tpscroll_png.png",
+    "tab": "basics",
+    "name": "Town Portal Scroll",
+    "english": "Town Portal Scroll"
+  },
+  {
+    "path": "panorama/images/items/clarity_png.png",
+    "tab": "basics",
+    "name": "Clarity",
+    "english": "Clarity"
+  },
+  {
+    "path": "panorama/images/items/faerie_fire_png.png",
+    "tab": "basics",
+    "name": "Faerie Fire",
+    "english": "Faerie Fire"
+  },
+  {
+    "path": "panorama/images/items/smoke_of_deceit_png.png",
+    "tab": "basics",
+    "name": "Smoke of Deceit",
+    "english": "Smoke of Deceit"
+  },
+  {
+    "path": "panorama/images/items/ward_observer_png.png",
+    "tab": "basics",
+    "name": "Observer Ward",
+    "english": "Observer Ward"
+  },
+  {
+    "path": "panorama/images/items/ward_sentry_png.png",
+    "tab": "basics",
+    "name": "Sentry Ward",
+    "english": "Sentry Ward"
+  },
+  {
+    "path": "panorama/images/items/enchanted_mango_png.png",
+    "tab": "basics",
+    "name": "Enchanted Mango",
+    "english": "Enchanted Mango"
+  },
+  {
+    "path": "panorama/images/items/flask_png.png",
+    "tab": "basics",
+    "name": "Healing Salve",
+    "english": "Healing Salve"
+  },
+  {
+    "path": "panorama/images/items/tango_png.png",
+    "tab": "basics",
+    "name": "Tango",
+    "english": "Tango"
+  },
+  {
+    "path": "panorama/images/items/blood_grenade_png.png",
+    "tab": "basics",
+    "name": "Blood Grenade",
+    "english": "Blood Grenade"
+  },
+  {
+    "path": "panorama/images/items/dust_png.png",
+    "tab": "basics",
+    "name": "Dust of Appearance",
+    "english": "Dust of Appearance"
+  },
+  {
+    "path": "panorama/images/items/bottle_png.png",
+    "tab": "basics",
+    "name": "Bottle",
+    "english": "Bottle"
+  },
+  {
+    "path": "panorama/images/items/infused_raindrop_png.png",
+    "tab": "basics",
+    "name": "Infused Raindrops",
+    "english": "Infused Raindrops"
+  },
+  {
+    "path": "panorama/images/items/aghanims_shard_png.png",
+    "tab": "basics",
+    "name": "Aghanim's Shard",
+    "english": "Aghanim's Shard"
+  },
+  {
+    "path": "panorama/images/items/branches_png.png",
+    "tab": "basics",
+    "name": "Iron Branch",
+    "english": "Iron Branch"
+  },
+  {
+    "path": "panorama/images/items/gauntlets_png.png",
+    "tab": "basics",
+    "name": "Gauntlets of Strength",
+    "english": "Gauntlets of Strength"
+  },
+  {
+    "path": "panorama/images/items/slippers_png.png",
+    "tab": "basics",
+    "name": "Slippers of Agility",
+    "english": "Slippers of Agility"
+  },
+  {
+    "path": "panorama/images/items/mantle_png.png",
+    "tab": "basics",
+    "name": "Mantle of Intelligence",
+    "english": "Mantle of Intelligence"
+  },
+  {
+    "path": "panorama/images/items/circlet_png.png",
+    "tab": "basics",
+    "name": "Circlet",
+    "english": "Circlet"
+  },
+  {
+    "path": "panorama/images/items/belt_of_strength_png.png",
+    "tab": "basics",
+    "name": "Belt of Strength",
+    "english": "Belt of Strength"
+  },
+  {
+    "path": "panorama/images/items/boots_of_elves_png.png",
+    "tab": "basics",
+    "name": "Band of Elvenskin",
+    "english": "Band of Elvenskin"
+  },
+  {
+    "path": "panorama/images/items/robe_png.png",
+    "tab": "basics",
+    "name": "Robe of the Magi",
+    "english": "Robe of the Magi"
+  },
+  {
+    "path": "panorama/images/items/crown_png.png",
+    "tab": "basics",
+    "name": "Crown",
+    "english": "Crown"
+  },
+  {
+    "path": "panorama/images/items/ogre_axe_png.png",
+    "tab": "basics",
+    "name": "Ogre Axe",
+    "english": "Ogre Axe"
+  },
+  {
+    "path": "panorama/images/items/blade_of_alacrity_png.png",
+    "tab": "basics",
+    "name": "Blade of Alacrity",
+    "english": "Blade of Alacrity"
+  },
+  {
+    "path": "panorama/images/items/staff_of_wizardry_png.png",
+    "tab": "basics",
+    "name": "Staff of Wizardry",
+    "english": "Staff of Wizardry"
+  },
+  {
+    "path": "panorama/images/items/diadem_png.png",
+    "tab": "basics",
+    "name": "Diadem",
+    "english": "Diadem"
+  },
+  {
+    "path": "panorama/images/items/ghost_png.png",
+    "tab": "basics",
+    "name": "Ghost Scepter",
+    "english": "Ghost Scepter"
+  },
+  {
+    "path": "panorama/images/items/quelling_blade_png.png",
+    "tab": "basics",
+    "name": "Quelling Blade",
+    "english": "Quelling Blade"
+  },
+  {
+    "path": "panorama/images/items/ring_of_protection_png.png",
+    "tab": "basics",
+    "name": "Ring of Protection",
+    "english": "Ring of Protection"
+  },
+  {
+    "path": "panorama/images/items/blades_of_attack_png.png",
+    "tab": "basics",
+    "name": "Blades of Attack",
+    "english": "Blades of Attack"
+  },
+  {
+    "path": "panorama/images/items/orb_of_frost_png.png",
+    "tab": "basics",
+    "name": "Orb of Frost",
+    "english": "Orb of Frost"
+  },
+  {
+    "path": "panorama/images/items/gloves_png.png",
+    "tab": "basics",
+    "name": "Gloves of Haste",
+    "english": "Gloves of Haste"
+  },
+  {
+    "path": "panorama/images/items/chainmail_png.png",
+    "tab": "basics",
+    "name": "Chainmail",
+    "english": "Chainmail"
+  },
+  {
+    "path": "panorama/images/items/broadsword_png.png",
+    "tab": "basics",
+    "name": "Broadsword",
+    "english": "Broadsword"
+  },
+  {
+    "path": "panorama/images/items/blight_stone_png.png",
+    "tab": "basics",
+    "name": "Orb of Blight",
+    "english": "Orb of Blight"
+  },
+  {
+    "path": "panorama/images/items/quarterstaff_png.png",
+    "tab": "basics",
+    "name": "Quarterstaff",
+    "english": "Quarterstaff"
+  },
+  {
+    "path": "panorama/images/items/splintmail_png.png",
+    "tab": "basics",
+    "name": "Splintmail",
+    "english": "Splintmail"
+  },
+  {
+    "path": "panorama/images/items/claymore_png.png",
+    "tab": "basics",
+    "name": "Claymore",
+    "english": "Claymore"
+  },
+  {
+    "path": "panorama/images/items/orb_of_venom_png.png",
+    "tab": "basics",
+    "name": "Orb of Venom",
+    "english": "Orb of Venom"
+  },
+  {
+    "path": "panorama/images/items/blitz_knuckles_png.png",
+    "tab": "basics",
+    "name": "Blitz Knuckles",
+    "english": "Blitz Knuckles"
+  },
+  {
+    "path": "panorama/images/items/helm_of_iron_will_png.png",
+    "tab": "basics",
+    "name": "Helm of Iron Will",
+    "english": "Helm of Iron Will"
+  },
+  {
+    "path": "panorama/images/items/mithril_hammer_png.png",
+    "tab": "basics",
+    "name": "Mithril Hammer",
+    "english": "Mithril Hammer"
+  },
+  {
+    "path": "panorama/images/items/ring_of_regen_png.png",
+    "tab": "basics",
+    "name": "Ring of Regen",
+    "english": "Ring of Regen"
+  },
+  {
+    "path": "panorama/images/items/sobi_mask_png.png",
+    "tab": "basics",
+    "name": "Sage's Mask",
+    "english": "Sage's Mask"
+  },
+  {
+    "path": "panorama/images/items/wind_lace_png.png",
+    "tab": "basics",
+    "name": "Wind Lace",
+    "english": "Wind Lace"
+  },
+  {
+    "path": "panorama/images/items/magic_stick_png.png",
+    "tab": "basics",
+    "name": "Magic Stick",
+    "english": "Magic Stick"
+  },
+  {
+    "path": "panorama/images/items/fluffy_hat_png.png",
+    "tab": "basics",
+    "name": "Fluffy Hat",
+    "english": "Fluffy Hat"
+  },
+  {
+    "path": "panorama/images/items/wizard_hat_png.png",
+    "tab": "basics",
+    "name": "Wizard Hat",
+    "english": "Wizard Hat"
+  },
+  {
+    "path": "panorama/images/items/boots_png.png",
+    "tab": "basics",
+    "name": "Boots of Speed",
+    "english": "Boots of Speed"
+  },
+  {
+    "path": "panorama/images/items/voodoo_mask_png.png",
+    "tab": "basics",
+    "name": "Voodoo Mask",
+    "english": "Voodoo Mask"
+  },
+  {
+    "path": "panorama/images/items/shawl_png.png",
+    "tab": "basics",
+    "name": "Shawl",
+    "english": "Shawl"
+  },
+  {
+    "path": "panorama/images/items/shadow_amulet_png.png",
+    "tab": "basics",
+    "name": "Shadow Amulet",
+    "english": "Shadow Amulet"
+  },
+  {
+    "path": "panorama/images/items/gem_png.png",
+    "tab": "basics",
+    "name": "Gem of True Sight",
+    "english": "Gem of True Sight"
+  },
+  {
+    "path": "panorama/images/items/lifesteal_png.png",
+    "tab": "basics",
+    "name": "Morbid Mask",
+    "english": "Morbid Mask"
+  },
+  {
+    "path": "panorama/images/items/cloak_png.png",
+    "tab": "basics",
+    "name": "Cloak",
+    "english": "Cloak"
+  },
+  {
+    "path": "panorama/images/items/chasm_stone_png.png",
+    "tab": "basics",
+    "name": "Chasm Stone",
+    "english": "Chasm Stone"
+  },
+  {
+    "path": "panorama/images/items/blink_png.png",
+    "tab": "basics",
+    "name": "Blink Dagger",
+    "english": "Blink Dagger"
+  },
+  {
+    "path": "panorama/images/items/ring_of_health_png.png",
+    "tab": "basics",
+    "name": "Ring of Health",
+    "english": "Ring of Health"
+  },
+  {
+    "path": "panorama/images/items/void_stone_png.png",
+    "tab": "basics",
+    "name": "Void Stone",
+    "english": "Void Stone"
+  },
+  {
+    "path": "panorama/images/items/talisman_of_evasion_png.png",
+    "tab": "basics",
+    "name": "Talisman of Evasion",
+    "english": "Talisman of Evasion"
+  },
+  {
+    "path": "panorama/images/items/platemail_png.png",
+    "tab": "basics",
+    "name": "Platemail",
+    "english": "Platemail"
+  },
+  {
+    "path": "panorama/images/items/ring_of_tarrasque_png.png",
+    "tab": "basics",
+    "name": "Ring of Tarrasque",
+    "english": "Ring of Tarrasque"
+  },
+  {
+    "path": "panorama/images/items/tiara_of_selemene_png.png",
+    "tab": "basics",
+    "name": "Tiara of Selemene",
+    "english": "Tiara of Selemene"
+  },
+  {
+    "path": "panorama/images/items/hyperstone_png.png",
+    "tab": "basics",
+    "name": "Hyperstone",
+    "english": "Hyperstone"
+  },
+  {
+    "path": "panorama/images/items/demon_edge_png.png",
+    "tab": "basics",
+    "name": "Demon Edge",
+    "english": "Demon Edge"
+  },
+  {
+    "path": "panorama/images/items/vitality_booster_png.png",
+    "tab": "basics",
+    "name": "Vitality Booster",
+    "english": "Vitality Booster"
+  },
+  {
+    "path": "panorama/images/items/energy_booster_png.png",
+    "tab": "basics",
+    "name": "Energy Booster",
+    "english": "Energy Booster"
+  },
+  {
+    "path": "panorama/images/items/point_booster_png.png",
+    "tab": "basics",
+    "name": "Point Booster",
+    "english": "Point Booster"
+  },
+  {
+    "path": "panorama/images/items/relic_png.png",
+    "tab": "basics",
+    "name": "Sacred Relic",
+    "english": "Sacred Relic"
+  },
+  {
+    "path": "panorama/images/items/reaver_png.png",
+    "tab": "basics",
+    "name": "Reaver",
+    "english": "Reaver"
+  },
+  {
+    "path": "panorama/images/items/eagle_png.png",
+    "tab": "basics",
+    "name": "Eaglesong",
+    "english": "Eaglesong"
+  },
+  {
+    "path": "panorama/images/items/mystic_staff_png.png",
+    "tab": "basics",
+    "name": "Mystic Staff",
+    "english": "Mystic Staff"
+  },
+  {
+    "path": "panorama/images/items/ultimate_orb_png.png",
+    "tab": "basics",
+    "name": "Ultimate Orb",
+    "english": "Ultimate Orb"
+  },
+  {
+    "path": "panorama/images/items/magic_wand_png.png",
+    "tab": "upgrades",
+    "name": "Magic Wand",
+    "english": "Magic Wand"
+  },
+  {
+    "path": "panorama/images/items/bracer_png.png",
+    "tab": "upgrades",
+    "name": "Bracer",
+    "english": "Bracer"
+  },
+  {
+    "path": "panorama/images/items/wraith_band_png.png",
+    "tab": "upgrades",
+    "name": "Wraith Band",
+    "english": "Wraith Band"
+  },
+  {
+    "path": "panorama/images/items/null_talisman_png.png",
+    "tab": "upgrades",
+    "name": "Null Talisman",
+    "english": "Null Talisman"
+  },
+  {
+    "path": "panorama/images/items/power_treads_png.png",
+    "tab": "upgrades",
+    "name": "Power Treads",
+    "english": "Power Treads"
+  },
+  {
+    "path": "panorama/images/items/soul_ring_png.png",
+    "tab": "upgrades",
+    "name": "Soul Ring",
+    "english": "Soul Ring"
+  },
+  {
+    "path": "panorama/images/items/orb_of_corrosion_png.png",
+    "tab": "upgrades",
+    "name": "Orb of Corrosion",
+    "english": "Orb of Corrosion"
+  },
+  {
+    "path": "panorama/images/items/bloodslinger_png.png",
+    "tab": "upgrades",
+    "name": "Bloodslinger",
+    "english": "Bloodslinger"
+  },
+  {
+    "path": "panorama/images/items/phase_boots_png.png",
+    "tab": "upgrades",
+    "name": "Phase Boots",
+    "english": "Phase Boots"
+  },
+  {
+    "path": "panorama/images/items/falcon_blade_png.png",
+    "tab": "upgrades",
+    "name": "Falcon Blade",
+    "english": "Falcon Blade"
+  },
+  {
+    "path": "panorama/images/items/pers_png.png",
+    "tab": "upgrades",
+    "name": "Perseverance",
+    "english": "Perseverance"
+  },
+  {
+    "path": "panorama/images/items/oblivion_staff_png.png",
+    "tab": "upgrades",
+    "name": "Oblivion Staff",
+    "english": "Oblivion Staff"
+  },
+  {
+    "path": "panorama/images/items/travel_boots_png.png",
+    "tab": "upgrades",
+    "name": "Boots of Travel",
+    "english": "Boots of Travel"
+  },
+  {
+    "path": "panorama/images/items/mask_of_madness_png.png",
+    "tab": "upgrades",
+    "name": "Mask of Madness",
+    "english": "Mask of Madness"
+  },
+  {
+    "path": "panorama/images/items/hand_of_midas_png.png",
+    "tab": "upgrades",
+    "name": "Hand of Midas",
+    "english": "Hand of Midas"
+  },
+  {
+    "path": "panorama/images/items/moon_shard_png.png",
+    "tab": "upgrades",
+    "name": "Moon Shard",
+    "english": "Moon Shard"
+  },
+  {
+    "path": "panorama/images/items/ring_of_basilius_png.png",
+    "tab": "upgrades",
+    "name": "Ring of Basilius",
+    "english": "Ring of Basilius"
+  },
+  {
+    "path": "panorama/images/items/headdress_png.png",
+    "tab": "upgrades",
+    "name": "Headdress",
+    "english": "Headdress"
+  },
+  {
+    "path": "panorama/images/items/urn_of_shadows_png.png",
+    "tab": "upgrades",
+    "name": "Urn of Shadows",
+    "english": "Urn of Shadows"
+  },
+  {
+    "path": "panorama/images/items/tranquil_boots_png.png",
+    "tab": "upgrades",
+    "name": "Tranquil Boots",
+    "english": "Tranquil Boots"
+  },
+  {
+    "path": "panorama/images/items/arcane_boots_png.png",
+    "tab": "upgrades",
+    "name": "Arcane Boots",
+    "english": "Arcane Boots"
+  },
+  {
+    "path": "panorama/images/items/mekansm_png.png",
+    "tab": "upgrades",
+    "name": "Mekansm",
+    "english": "Mekansm"
+  },
+  {
+    "path": "panorama/images/items/essence_distiller_png.png",
+    "tab": "upgrades",
+    "name": "Essence Distiller",
+    "english": "Essence Distiller"
+  },
+  {
+    "path": "panorama/images/items/ancient_janggo_png.png",
+    "tab": "upgrades",
+    "name": "Drum of Endurance",
+    "english": "Drum of Endurance"
+  },
+  {
+    "path": "panorama/images/items/force_staff_png.png",
+    "tab": "upgrades",
+    "name": "Force Staff",
+    "english": "Force Staff"
+  },
+  {
+    "path": "panorama/images/items/guardian_greaves_png.png",
+    "tab": "upgrades",
+    "name": "Guardian Greaves",
+    "english": "Guardian Greaves"
+  },
+  {
+    "path": "panorama/images/items/spirit_vessel_png.png",
+    "tab": "upgrades",
+    "name": "Spirit Vessel",
+    "english": "Spirit Vessel"
+  },
+  {
+    "path": "panorama/images/items/boots_of_bearing_png.png",
+    "tab": "upgrades",
+    "name": "Boots of Bearing",
+    "english": "Boots of Bearing"
+  },
+  {
+    "path": "panorama/images/items/caduceus_png.png",
+    "tab": "upgrades",
+    "name": "Caduceus",
+    "english": "Caduceus"
+  },
+  {
+    "path": "panorama/images/items/holy_locket_png.png",
+    "tab": "upgrades",
+    "name": "Holy Locket",
+    "english": "Holy Locket"
+  },
+  {
+    "path": "panorama/images/items/glimmer_cape_png.png",
+    "tab": "upgrades",
+    "name": "Glimmer Cape",
+    "english": "Glimmer Cape"
+  },
+  {
+    "path": "panorama/images/items/pipe_png.png",
+    "tab": "upgrades",
+    "name": "Pipe of Insight",
+    "english": "Pipe of Insight"
+  },
+  {
+    "path": "panorama/images/items/veil_of_discord_png.png",
+    "tab": "upgrades",
+    "name": "Veil of Discord",
+    "english": "Veil of Discord"
+  },
+  {
+    "path": "panorama/images/items/rod_of_atos_png.png",
+    "tab": "upgrades",
+    "name": "Rod of Atos",
+    "english": "Rod of Atos"
+  },
+  {
+    "path": "panorama/images/items/cyclone_png.png",
+    "tab": "upgrades",
+    "name": "Eul's Scepter of Divinity",
+    "english": "Eul's Scepter of Divinity"
+  },
+  {
+    "path": "panorama/images/items/meteor_hammer_png.png",
+    "tab": "upgrades",
+    "name": "Meteor Hammer",
+    "english": "Meteor Hammer"
+  },
+  {
+    "path": "panorama/images/items/bloodstone_png.png",
+    "tab": "upgrades",
+    "name": "Bloodstone",
+    "english": "Bloodstone"
+  },
+  {
+    "path": "panorama/images/items/gungir_png.png",
+    "tab": "upgrades",
+    "name": "Gleipnir",
+    "english": "Gleipnir"
+  },
+  {
+    "path": "panorama/images/items/wind_waker_png.png",
+    "tab": "upgrades",
+    "name": "Wind Waker",
+    "english": "Wind Waker"
+  },
+  {
+    "path": "panorama/images/items/starforge_png.png",
+    "tab": "upgrades",
+    "name": "Starforge",
+    "english": "Starforge"
+  },
+  {
+    "path": "panorama/images/items/aether_lens_png.png",
+    "tab": "upgrades",
+    "name": "Aether Lens",
+    "english": "Aether Lens"
+  },
+  {
+    "path": "panorama/images/items/phylactery_png.png",
+    "tab": "upgrades",
+    "name": "Phylactery",
+    "english": "Phylactery"
+  },
+  {
+    "path": "panorama/images/items/dagon_png.png",
+    "tab": "upgrades",
+    "name": "Dagon",
+    "english": "Dagon"
+  },
+  {
+    "path": "panorama/images/items/orchid_png.png",
+    "tab": "upgrades",
+    "name": "Orchid Malevolence",
+    "english": "Orchid Malevolence"
+  },
+  {
+    "path": "panorama/images/items/ultimate_scepter_png.png",
+    "tab": "upgrades",
+    "name": "Aghanim's Scepter",
+    "english": "Aghanim's Scepter"
+  },
+  {
+    "path": "panorama/images/items/crellas_crozier_png.png",
+    "tab": "upgrades",
+    "name": "Crella's Crozier",
+    "english": "Crella's Crozier"
+  },
+  {
+    "path": "panorama/images/items/octarine_core_png.png",
+    "tab": "upgrades",
+    "name": "Octarine Core",
+    "english": "Octarine Core"
+  },
+  {
+    "path": "panorama/images/items/bloodthorn_png.png",
+    "tab": "upgrades",
+    "name": "Bloodthorn",
+    "english": "Bloodthorn"
+  },
+  {
+    "path": "panorama/images/items/ultimate_scepter_2_png.png",
+    "tab": "upgrades",
+    "name": "Aghanim's Blessing",
+    "english": "Aghanim's Blessing"
+  },
+  {
+    "path": "panorama/images/items/refresher_png.png",
+    "tab": "upgrades",
+    "name": "Refresher Orb",
+    "english": "Refresher Orb"
+  },
+  {
+    "path": "panorama/images/items/ethereal_blade_png.png",
+    "tab": "upgrades",
+    "name": "Ethereal Blade",
+    "english": "Ethereal Blade"
+  },
+  {
+    "path": "panorama/images/items/sheepstick_png.png",
+    "tab": "upgrades",
+    "name": "Scythe of Vyse",
+    "english": "Scythe of Vyse"
+  },
+  {
+    "path": "panorama/images/items/buckler_png.png",
+    "tab": "upgrades",
+    "name": "Buckler",
+    "english": "Buckler"
+  },
+  {
+    "path": "panorama/images/items/pavise_png.png",
+    "tab": "upgrades",
+    "name": "Pavise",
+    "english": "Pavise"
+  },
+  {
+    "path": "panorama/images/items/vanguard_png.png",
+    "tab": "upgrades",
+    "name": "Vanguard",
+    "english": "Vanguard"
+  },
+  {
+    "path": "panorama/images/items/armlet_png.png",
+    "tab": "upgrades",
+    "name": "Armlet of Mordiggian",
+    "english": "Armlet of Mordiggian"
+  },
+  {
+    "path": "panorama/images/items/vladmir_png.png",
+    "tab": "upgrades",
+    "name": "Vladmir's Offering",
+    "english": "Vladmir's Offering"
+  },
+  {
+    "path": "panorama/images/items/solar_crest_png.png",
+    "tab": "upgrades",
+    "name": "Solar Crest",
+    "english": "Solar Crest"
+  },
+  {
+    "path": "panorama/images/items/crimson_guard_png.png",
+    "tab": "upgrades",
+    "name": "Crimson Guard",
+    "english": "Crimson Guard"
+  },
+  {
+    "path": "panorama/images/items/berserkers_sabatons_png.png",
+    "tab": "upgrades",
+    "name": "Sabatons of Mordiggian",
+    "english": "Sabatons of Mordiggian"
+  },
+  {
+    "path": "panorama/images/items/ristuls_devotion_png.png",
+    "tab": "upgrades",
+    "name": "Ristul's Devotion",
+    "english": "Ristul's Devotion"
+  },
+  {
+    "path": "panorama/images/items/blade_mail_png.png",
+    "tab": "upgrades",
+    "name": "Blade Mail",
+    "english": "Blade Mail"
+  },
+  {
+    "path": "panorama/images/items/helm_of_the_dominator_png.png",
+    "tab": "upgrades",
+    "name": "Helm of the Dominator",
+    "english": "Helm of the Dominator"
+  },
+  {
+    "path": "panorama/images/items/consecrated_wraps_png.png",
+    "tab": "upgrades",
+    "name": "Consecrated Wraps",
+    "english": "Consecrated Wraps"
+  },
+  {
+    "path": "panorama/images/items/soul_booster_png.png",
+    "tab": "upgrades",
+    "name": "Soul Booster",
+    "english": "Soul Booster"
+  },
+  {
+    "path": "panorama/images/items/aeon_disk_png.png",
+    "tab": "upgrades",
+    "name": "Aeon Disk",
+    "english": "Aeon Disk"
+  },
+  {
+    "path": "panorama/images/items/lotus_orb_png.png",
+    "tab": "upgrades",
+    "name": "Lotus Orb",
+    "english": "Lotus Orb"
+  },
+  {
+    "path": "panorama/images/items/black_king_bar_png.png",
+    "tab": "upgrades",
+    "name": "Black King Bar",
+    "english": "Black King Bar"
+  },
+  {
+    "path": "panorama/images/items/shivas_guard_png.png",
+    "tab": "upgrades",
+    "name": "Shiva's Guard",
+    "english": "Shiva's Guard"
+  },
+  {
+    "path": "panorama/images/items/sphere_png.png",
+    "tab": "upgrades",
+    "name": "Linken's Sphere",
+    "english": "Linken's Sphere"
+  },
+  {
+    "path": "panorama/images/items/assault_png.png",
+    "tab": "upgrades",
+    "name": "Assault Cuirass",
+    "english": "Assault Cuirass"
+  },
+  {
+    "path": "panorama/images/items/heart_png.png",
+    "tab": "upgrades",
+    "name": "Heart of Tarrasque",
+    "english": "Heart of Tarrasque"
+  },
+  {
+    "path": "panorama/images/items/lesser_crit_png.png",
+    "tab": "upgrades",
+    "name": "Crystalys",
+    "english": "Crystalys"
+  },
+  {
+    "path": "panorama/images/items/basher_png.png",
+    "tab": "upgrades",
+    "name": "Skull Basher",
+    "english": "Skull Basher"
+  },
+  {
+    "path": "panorama/images/items/maelstrom_png.png",
+    "tab": "upgrades",
+    "name": "Maelstrom",
+    "english": "Maelstrom"
+  },
+  {
+    "path": "panorama/images/items/invis_sword_png.png",
+    "tab": "upgrades",
+    "name": "Shadow Blade",
+    "english": "Shadow Blade"
+  },
+  {
+    "path": "panorama/images/items/greater_crit_png.png",
+    "tab": "upgrades",
+    "name": "Daedalus",
+    "english": "Daedalus"
+  },
+  {
+    "path": "panorama/images/items/abyssal_blade_png.png",
+    "tab": "upgrades",
+    "name": "Abyssal Blade",
+    "english": "Abyssal Blade"
+  },
+  {
+    "path": "panorama/images/items/mjollnir_png.png",
+    "tab": "upgrades",
+    "name": "Mjollnir",
+    "english": "Mjollnir"
+  },
+  {
+    "path": "panorama/images/items/silver_edge_png.png",
+    "tab": "upgrades",
+    "name": "Silver Edge",
+    "english": "Silver Edge"
+  },
+  {
+    "path": "panorama/images/items/mage_slayer_png.png",
+    "tab": "upgrades",
+    "name": "Mage Slayer",
+    "english": "Mage Slayer"
+  },
+  {
+    "path": "panorama/images/items/heavens_halberd_png.png",
+    "tab": "upgrades",
+    "name": "Heaven's Halberd",
+    "english": "Heaven's Halberd"
+  },
+  {
+    "path": "panorama/images/items/desolator_png.png",
+    "tab": "upgrades",
+    "name": "Desolator",
+    "english": "Desolator"
+  },
+  {
+    "path": "panorama/images/items/bfury_png.png",
+    "tab": "upgrades",
+    "name": "Battle Fury",
+    "english": "Battle Fury"
+  },
+  {
+    "path": "panorama/images/items/nullifier_png.png",
+    "tab": "upgrades",
+    "name": "Nullifier",
+    "english": "Nullifier"
+  },
+  {
+    "path": "panorama/images/items/skypiercer_png.png",
+    "tab": "upgrades",
+    "name": "Skypiercer",
+    "english": "Skypiercer"
+  },
+  {
+    "path": "panorama/images/items/manta_png.png",
+    "tab": "upgrades",
+    "name": "Manta Style",
+    "english": "Manta Style"
+  },
+  {
+    "path": "panorama/images/items/radiance_png.png",
+    "tab": "upgrades",
+    "name": "Radiance",
+    "english": "Radiance"
+  },
+  {
+    "path": "panorama/images/items/monkey_king_bar_png.png",
+    "tab": "upgrades",
+    "name": "Monkey King Bar",
+    "english": "Monkey King Bar"
+  },
+  {
+    "path": "panorama/images/items/satanic_png.png",
+    "tab": "upgrades",
+    "name": "Satanic",
+    "english": "Satanic"
+  },
+  {
+    "path": "panorama/images/items/butterfly_png.png",
+    "tab": "upgrades",
+    "name": "Butterfly",
+    "english": "Butterfly"
+  },
+  {
+    "path": "panorama/images/items/rapier_png.png",
+    "tab": "upgrades",
+    "name": "Divine Rapier",
+    "english": "Divine Rapier"
+  },
+  {
+    "path": "panorama/images/items/sange_png.png",
+    "tab": "upgrades",
+    "name": "Sange",
+    "english": "Sange"
+  },
+  {
+    "path": "panorama/images/items/yasha_png.png",
+    "tab": "upgrades",
+    "name": "Yasha",
+    "english": "Yasha"
+  },
+  {
+    "path": "panorama/images/items/kaya_png.png",
+    "tab": "upgrades",
+    "name": "Kaya",
+    "english": "Kaya"
+  },
+  {
+    "path": "panorama/images/items/dragon_lance_png.png",
+    "tab": "upgrades",
+    "name": "Dragon Lance",
+    "english": "Dragon Lance"
+  },
+  {
+    "path": "panorama/images/items/kaya_and_sange_png.png",
+    "tab": "upgrades",
+    "name": "Kaya and Sange",
+    "english": "Kaya and Sange"
+  },
+  {
+    "path": "panorama/images/items/sange_and_yasha_png.png",
+    "tab": "upgrades",
+    "name": "Sange and Yasha",
+    "english": "Sange and Yasha"
+  },
+  {
+    "path": "panorama/images/items/yasha_and_kaya_png.png",
+    "tab": "upgrades",
+    "name": "Yasha and Kaya",
+    "english": "Yasha and Kaya"
+  },
+  {
+    "path": "panorama/images/items/hurricane_pike_png.png",
+    "tab": "upgrades",
+    "name": "Hurricane Pike",
+    "english": "Hurricane Pike"
+  },
+  {
+    "path": "panorama/images/items/echo_sabre_png.png",
+    "tab": "upgrades",
+    "name": "Echo Sabre",
+    "english": "Echo Sabre"
+  },
+  {
+    "path": "panorama/images/items/diffusal_blade_png.png",
+    "tab": "upgrades",
+    "name": "Diffusal Blade",
+    "english": "Diffusal Blade"
+  },
+  {
+    "path": "panorama/images/items/witch_blade_png.png",
+    "tab": "upgrades",
+    "name": "Witch Blade",
+    "english": "Witch Blade"
+  },
+  {
+    "path": "panorama/images/items/specialists_array_png.png",
+    "tab": "upgrades",
+    "name": "Specialist's Array",
+    "english": "Specialist's Array"
+  },
+  {
+    "path": "panorama/images/items/harpoon_png.png",
+    "tab": "upgrades",
+    "name": "Harpoon",
+    "english": "Harpoon"
+  },
+  {
+    "path": "panorama/images/items/disperser_png.png",
+    "tab": "upgrades",
+    "name": "Disperser",
+    "english": "Disperser"
+  },
+  {
+    "path": "panorama/images/items/devastator_png.png",
+    "tab": "upgrades",
+    "name": "Parasma",
+    "english": "Parasma"
+  },
+  {
+    "path": "panorama/images/items/hydras_breath_png.png",
+    "tab": "upgrades",
+    "name": "Hydra's Breath",
+    "english": "Hydra's Breath"
+  },
+  {
+    "path": "panorama/images/items/overwhelming_blink_png.png",
+    "tab": "upgrades",
+    "name": "Overwhelming Blink",
+    "english": "Overwhelming Blink"
+  },
+  {
+    "path": "panorama/images/items/swift_blink_png.png",
+    "tab": "upgrades",
+    "name": "Swift Blink",
+    "english": "Swift Blink"
+  },
+  {
+    "path": "panorama/images/items/arcane_blink_png.png",
+    "tab": "upgrades",
+    "name": "Arcane Blink",
+    "english": "Arcane Blink"
+  },
+  {
+    "path": "panorama/images/items/skadi_png.png",
+    "tab": "upgrades",
+    "name": "Eye of Skadi",
+    "english": "Eye of Skadi"
+  }
+]

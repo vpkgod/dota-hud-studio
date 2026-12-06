@@ -15,6 +15,34 @@ test('crc32 считает как zlib', () => {
   assert.equal(crc32(new TextEncoder().encode('123456789')), 0xcbf43926);
 });
 
+test('предметы: любая иконка собирается отдельно, в родном размере и без замены разметки худа', async () => {
+  const all = controls();
+  const items = all.filter((c) => c.item_icon);
+  assert.ok(items.length > 100 && items.length < 300);
+  assert.deepEqual(new Set(items.map((c) => c.shop_tab)), new Set(['basics', 'upgrades']));
+  assert.ok(items.every((c) => /^panorama\/images\/items\/[^/]+_png\.png$/.test(c.preview)));
+  const sizes = readJson('docs/data/catalog.json').sizes;
+  const image = { id: 'b'.repeat(16), fit: 'stretch', opacity: 1 };
+  const result = await buildMod({ controls: all, values: Object.fromEntries(items.map((c) => [c.id, image])), slot: 79, sizes,
+    loadPng: async () => read('tests/fixtures/tiny.png'),
+    loadStyle: async () => { throw new Error('Items must not replace HUD styles'); },
+    loadLayout: async () => { throw new Error('Items must not replace HUD layouts'); },
+  });
+  const files = unpackVpk(result.bytes);
+  assert.equal(Object.keys(files).length, items.length + 1);
+  for (const control of items) {
+    const path = `${control.replace[0]}.vtex_c`;
+    assert.ok(files[path], path);
+    const data = blocks(files[path]).DATA;
+    const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
+    assert.deepEqual([view.getUint16(20, true), view.getUint16(22, true)], sizes[control.preview]);
+  }
+  // Одно изменение не подменяет соседние состояния или предметы.
+  const single = await buildMod({ controls: all, values: { 'item.blink_png': image }, slot: 79, sizes,
+    loadPng: async () => read('tests/fixtures/tiny.png') });
+  assert.deepEqual(single.files.map((f) => f.path), ['panorama/images/items/blink_png.vtex_c', 'hudstudio/info.txt']);
+});
+
 test('PNG читается точно: пиксели равны тем, что компилятор положил в vtex_c', async () => {
   const { width, height, rgba } = await decodePng(read('tests/fixtures/tiny.png'));
   const compiled = read('tests/fixtures/tiny.vtex_c');

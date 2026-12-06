@@ -6,7 +6,7 @@ import { t } from './i18n.js';
 const ICONS = {
   global: 'palette', bottom: 'scoreboard', bars: 'favorite', ab: 'bolt', talents: 'stars', inv: 'backpack', por: 'face',
   top: 'groups', minimap: 'map', buffs: 'shield', launch: 'paid', shop: 'storefront', tree: 'account_tree',
-  board: 'scoreboard', ranks: 'stars', __changes: 'edit_note',
+  board: 'scoreboard', ranks: 'stars', items: 'backpack', __changes: 'edit_note',
 };
 
 export function createNav({ root, areas, groups, onGroup, onChanges, onSearch }) {
@@ -26,7 +26,7 @@ export function createNav({ root, areas, groups, onGroup, onChanges, onSearch })
 
   const list = areas.map((area) => h('div', { class: 'nav-area' },
     h('h2', { text: area.title }),
-    groups.filter((g) => g.area === area.id).map((g) => item(g.id, g.title, () => onGroup(g.id)))));
+    groups.filter((g) => g.area === area.id && g.id !== 'items').map((g) => item(g.id, g.title, () => onGroup(g.id)))));
   const changes = item('__changes', t('Изменения'), onChanges);
   changes.classList.add('nav-changes');
 

@@ -35,6 +35,7 @@ PREVIEW_EXTRAS = [
     "panorama/images/control_icons/brackets_png",
     # Магазин: все иконки предметов и раскладка лавки по разделам.
     "panorama/images/items/", "scripts/shops.txt",
+    "resource/localization/abilities_russian.txt", "resource/localization/abilities_english.txt",
     "panorama/images/hud/shopborder_canpurchase_psd", "panorama/images/control_icons/icon_search_shadow_psd",
     "panorama/images/icon_star_shadow_hi_psd", "panorama/images/hud/shop_hud_layout_columns_png",
     "panorama/images/hud/team_items_toggle_png", "panorama/images/control_icons/edit_pencil_psd",
@@ -84,7 +85,7 @@ PREVIEW_UI = {
     "madstone": _HUD + "neutral_currency_icon_png.png",
 }
 # Меняется, когда программе нужны новые файлы игры: кэш тогда распаковывается заново.
-CACHE_VERSION = "10"
+CACHE_VERSION = "11"
 # Разделы магазина из scripts/shops.txt — так, как они стоят на вкладках «Основные» и «Улучшения».
 SHOP_SECTIONS = {
     "basics": [["consumables", "Расходники"], ["attributes", "Атрибуты"], ["weapons_armor", "Снаряжение"],

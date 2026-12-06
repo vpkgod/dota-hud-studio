@@ -1,6 +1,7 @@
 // Живое превью: разметка худа 1920×1080 и перевод настроек в CSS-переменные.
 import { boardPanel, rankPanel, treePanel } from './preview-panels.js';
 import { game, iconImg, img, shopPanel, stashPanel } from './preview-shop.js';
+import { t } from './i18n.js';
 
 const varName = (id) => id.replace(/\./g, '-');
 const FIT = { stretch: '100% 100%', cover: 'cover', contain: 'contain' };
@@ -74,16 +75,42 @@ function clearCoveredShopPanels(stage, catalog, values) {
 /** imageUrl(id) → адрес загруженной картинки для показа в превью. */
 export function applyValues(stage, catalog, values, imageUrl) {
   for (const control of catalog) {
+    if (control.item_icon) continue;
     for (const [name, value] of Object.entries(controlVars(control, values[control.id], imageUrl))) {
       stage.style.setProperty(name, value);
     }
   }
   clearCoveredShopPanels(stage, catalog, values);
   playVideos(stage, catalog, values, imageUrl);
+  applyItemIcons(stage, catalog, values, imageUrl);
   showChosenTalentColor(stage, catalog, values);
   markOwnEnemyColor(stage, catalog, values);
   hideInsetShadows(stage, values);
   requestAnimationFrame(() => cullOutsideRow(stage));
+}
+
+const stageItemImgs = new WeakMap();
+
+// Подмена тех же файлов в магазине, инвентаре и быстрой покупке превью.
+export function applyItemIcons(stage, catalog, values, imageUrl) {
+  let entries = stageItemImgs.get(stage);
+  if (!entries) {
+    const items = new Map(catalog.filter((c) => c.item_icon).map((c) => [game(c.preview), c]));
+    entries = [];
+    stage.querySelectorAll('img').forEach((element) => {
+      const original = element.dataset.itemOriginal || element.src;
+      const control = items.get(original);
+      if (!control) return;
+      element.dataset.itemOriginal = original;
+      entries.push({ element, control, original });
+    });
+    stageItemImgs.set(stage, entries);
+  }
+  for (const { element, control, original } of entries) {
+    const value = values[control.id];
+    const next = value ? imageUrl(value.id) : original;
+    if (element.src !== next) element.src = next;
+  }
 }
 
 // Адрес видео в CSS-переменную не положить: ставим его самому элементу <video data-video="id">.

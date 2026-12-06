@@ -5,7 +5,7 @@ const RIPPLE_SCALE = 2.2;
 
 function ripple(event) {
   const target = event.target.closest('button');
-  if (!target || target.disabled || target.closest('.stage')) return;
+  if (!target || target.disabled || target.closest('.stage') || target.classList.contains('dota-shop-item') || target.classList.contains('item-choice')) return;
   const box = target.getBoundingClientRect();
   target.style.setProperty('--rx', `${event.clientX - box.left}px`);
   target.style.setProperty('--ry', `${event.clientY - box.top}px`);
@@ -47,9 +47,12 @@ export function startMotion() {
   document.addEventListener('input', (event) => paintRange(event.target), true);
   const paintAll = (root) => root.querySelectorAll?.('input[type=range]').forEach(paintRange);
   paintAll(document);
-  new MutationObserver((records) => records.forEach((r) => r.addedNodes.forEach((n) => {
-    if (n.nodeType !== 1) return;
-    paintRange(n);
-    paintAll(n);
-  }))).observe(document.body, { childList: true, subtree: true });
+  new MutationObserver((records) => records.forEach((r) => {
+    if (r.target.nodeType === 1 && (r.target.closest('.items-shop-host') || r.target.closest('.item-picker'))) return;
+    r.addedNodes.forEach((n) => {
+      if (n.nodeType !== 1) return;
+      paintRange(n);
+      paintAll(n);
+    });
+  })).observe(document.body, { childList: true, subtree: true });
 }

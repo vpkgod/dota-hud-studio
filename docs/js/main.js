@@ -10,6 +10,7 @@ import { MAX_VIDEO_BYTES } from './build/mod.js';
 import { startMotion } from './motion.js';
 import { createNav } from './nav.js';
 import { createPanel } from './panel.js';
+import { createItemsShop } from './items-shop.js';
 import { applyValues, renderStage, setBars } from './preview.js';
 import { exportProject, exportSection, readProject, readSection } from './project-file.js';
 import { createView, wireStage } from './stage.js';
@@ -148,12 +149,57 @@ async function start() {
   const stage = $('stage');
   renderStage(stage, data.preview);
   let comparing = false;
+  let itemsComparing = false;
   let sceneByHand = 'game';
+  let appMode = 'hud';
+  let stageDirty = false;
+
+  const itemsShop = createItemsShop({
+    host: $('itemsShopHost'),
+    shop: data.preview.shop || {},
+    ui: data.preview.ui || {},
+    controls: groupsById.items.controls,
+    onPick: (controlId) => {
+      itemsShop.setSelected(controlId, { switchTab: false });
+      panel.showGroup('items', controlId);
+    },
+    onTabChange: (tab) => panel.setItemTab(tab),
+  });
 
   const refreshStage = () => {
+    if (appMode === 'items') {
+      stageDirty = true;
+      itemsShop.sync(store.get(), images.url, { comparing: itemsComparing });
+      return;
+    }
+    stageDirty = false;
     applyValues(stage, all, comparing ? defaults : store.get(), images.url);
     setBars(stage, Number($('pvHp').value), Number($('pvMp').value));
   };
+
+  function setMode(nextMode, { showPanel = true } = {}) {
+    if (appMode === nextMode && document.body.dataset.mode === nextMode) return;
+    appMode = nextMode;
+    document.body.dataset.mode = nextMode;
+    const isItems = nextMode === 'items';
+    $('mode-hud').setAttribute('aria-selected', String(!isItems));
+    $('mode-hud').setAttribute('aria-pressed', String(!isItems));
+    $('mode-items').setAttribute('aria-selected', String(isItems));
+    $('mode-items').setAttribute('aria-pressed', String(isItems));
+    document.querySelector('.view').hidden = isItems;
+    $('itemsView').hidden = !isItems;
+    if (isItems) {
+      itemsShop.mount();
+      itemsShop.sync(store.get(), images.url, { comparing: itemsComparing });
+    } else if (stageDirty) {
+      refreshStage();
+    }
+    if (showPanel) {
+      if (isItems) panel.showGroup('items');
+      else panel.showGroup(lastHudGroup);
+    }
+    if (!isItems) requestAnimationFrame(() => view.refit());
+  }
 
   function setScene(scene, byHand) {
     if (byHand) sceneByHand = scene;
@@ -270,10 +316,10 @@ async function start() {
       requestAnimationFrame(() => { if (element) view.focusOn(element); else view.reset(); });
     },
     onChanges: () => panel.showChanges(),
-    onSearch: (query) => { if (query) panel.showSearch(query); else panel.showGroup(lastGroup); },
+    onSearch: (query) => { if (query) panel.showSearch(query); else panel.showGroup(lastHudGroup); },
   });
 
-  let lastGroup = groups[0].id;
+  let lastHudGroup = groups.find((g) => g.id !== 'items')?.id || groups[0].id;
   const panel = createPanel({
     root: $('panel'), store, areas, groups,
     tools: {
@@ -281,12 +327,19 @@ async function start() {
       tint: tinter.tintOne, untinted: tinter.untinted, tintAll: tinter.tintAll, untintAll: tinter.untintAll,
     },
     onHover: hint,
+    onSelectItem: (control) => itemsShop.setSelected(control.id, { switchTab: true }),
+    onItemTabChange: (tab) => itemsShop.setTab(tab),
     onView: (current) => {
       nav.setActive(current);
       $('exportSection').disabled = current.kind !== 'group';
       if (current.kind === 'group') {
-        lastGroup = current.id;
-        setScene(groupsById[current.id].scene || sceneByHand, false);
+        if (current.id === 'items') {
+          if (appMode !== 'items') setMode('items', { showPanel: false });
+        } else {
+          lastHudGroup = current.id;
+          if (appMode !== 'hud') setMode('hud', { showPanel: false });
+          setScene(groupsById[current.id].scene || sceneByHand, false);
+        }
       }
     },
   });
@@ -300,6 +353,9 @@ async function start() {
     const counts = Object.fromEntries(groups.map((g) => [g.id, panel.changedIn(g)]));
     const total = panel.changedCount();
     nav.setCounts(counts, total);
+    const itemsChanged = counts.items || 0;
+    $('itemsCount').textContent = itemsChanged ? String(itemsChanged) : '';
+    $('itemsCount').hidden = !itemsChanged;
     $('downloadCount').textContent = total ? String(total) : '';
     $('downloadCount').hidden = !total;
     $('undo').disabled = !store.canUndo();
@@ -333,6 +389,19 @@ async function start() {
     saveState.textContent = t('Сохраняю…');
     saveLater();
   });
+
+  // Глобальные вкладки сверху: редактор худа / иконки предметов.
+  $('mode-hud').addEventListener('click', () => setMode('hud'));
+  $('mode-items').addEventListener('click', () => setMode('items'));
+
+  const itemsCompare = $('itemsCompare');
+  const setItemsCompare = (on) => {
+    itemsComparing = on;
+    itemsCompare.setAttribute('aria-pressed', String(on));
+    itemsShop.sync(store.get(), images.url, { comparing: itemsComparing });
+  };
+  itemsCompare.addEventListener('pointerdown', () => setItemsCompare(true));
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach((type) => itemsCompare.addEventListener(type, () => { if (itemsComparing) setItemsCompare(false); }));
 
   // Верхняя строка: название, отмена, версии, файл, скачивание.
   $('projectName').addEventListener('input', () => {
@@ -472,15 +541,18 @@ async function start() {
   compare.addEventListener('pointerdown', () => setCompare(true));
   ['pointerup', 'pointerleave', 'pointercancel'].forEach((type) => compare.addEventListener(type, () => { if (comparing) setCompare(false); }));
 
-  wireSplitter(prefs, () => view.refit());
-  new ResizeObserver(() => view.refit()).observe($('stageWrap'));
+  wireSplitter(prefs, () => { if (appMode === 'hud') view.refit(); });
+  new ResizeObserver(() => {
+    if (appMode === 'hud' && $('stageWrap').clientWidth > 0) view.refit();
+  }).observe($('stageWrap'));
 
   // Результаты перекраски, на которые не ссылается ни проект, ни сохранённые версии, больше не нужны.
   const keep = new Set([...imageIds(store.get()), ...versions.all().flatMap((v) => [...imageIds(v.values)])]);
   images.pruneTints(keep);
 
-  panel.showGroup(lastGroup);
+  panel.showGroup(lastHudGroup);
   nav.setActive(panel.view());
+  setMode('hud', { showPanel: false });
   setScene('game', true);
   view.refit();
   refreshStage();

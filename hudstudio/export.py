@@ -10,7 +10,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from . import catalog, resource
+from . import catalog, cat_items, resource
 from .assets import Assets, preview_manifest, shop_images, shop_layout
 from .config import Config, load_config
 from .pak import reader_args
@@ -93,11 +93,13 @@ def _write_catalog(cfg: Config, site: Path, shop=None, game=None) -> None:
     target.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), "utf8")
 
 
-def export(cfg: Config, run=run_tool) -> None:
+def export(cfg: Config, run=run_tool, refresh_items=False) -> None:
     assets = Assets(cfg, run)
     assets.prepare()
     if assets.status["state"] != "ready":
         raise RuntimeError(assets.status["message"])
+    if refresh_items:
+        cat_items.refresh(assets.root)
     site = cfg.site_dir
     styles = style_files()
     with tempfile.TemporaryDirectory() as tmp:
@@ -112,7 +114,7 @@ def export(cfg: Config, run=run_tool) -> None:
 def main() -> None:
     cfg = load_config()
     try:
-        export(cfg)
+        export(cfg, refresh_items=True)
     except (OSError, ValueError, RuntimeError) as exc:
         sys.exit(f"Не получилось подготовить сайт: {exc}")
     print(f"Готово: данные сайта обновлены в {cfg.site_dir}")

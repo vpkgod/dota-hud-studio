@@ -2,6 +2,15 @@
 // Надписи самой игры в превью (магазин, таланты, таблица) взяты из официальной английской локализации Dota 2.
 // Полноту словаря проверяет tests/js/i18n.test.mjs.
 export default {
+  'Иконки предметов': 'Item icons',
+  'Выбери предмет из магазина и поставь свою иконку.': 'Choose a shop item and give it a custom icon.',
+  'PNG, JPG, WebP и GIF. Из GIF берётся первый кадр; анимация иконок пока не поддерживается.': 'PNG, JPG, WebP and GIF. GIF uses its first frame; animated item icons are not supported yet.',
+  'Найти предмет по названию или имени файла': 'Find an item by name or file name',
+  'Поиск предметов': 'Search items',
+  'Предметов: {n}': 'Items: {n}',
+  'Оригинал': 'Original',
+  'Своя иконка': 'Custom icon',
+  'Та же картинка заменится в инвентаре, магазине и подсказках, использующих этот файл.': 'The same image is replaced in the inventory, shop and tooltips that use this file.',
   'По форме медали': 'Fit medal shape',
   'Подгоняю…': 'Fitting…',
   'Растянуть картинку по силуэту оригинальной медали и убрать всё за её краями': 'Stretch the image over the original medal silhouette and remove everything outside its edges',
@@ -660,4 +669,13 @@ export default {
   'Видео не найдено или повреждено. Загрузи его заново.': 'The video is missing or damaged. Upload it again.',
   'Видео или гифка вместо героя': 'Video or GIF instead of the hero',
   'Видео': 'Video',
+  // Глобальные вкладки и интерактивный магазин иконок предметов
+  'Режим редактора': 'Editor mode',
+  'Изменение худа': 'HUD Editor',
+  'Магазин предметов Dota 2': 'Dota 2 Item Shop',
+  'Нажми на любой предмет в магазине, чтобы заменить его иконку слева': 'Click any item in the shop to replace its icon on the left',
+  'Пока кнопка зажата, видны обычные иконки Dota': 'Hold to see default Dota item icons',
+  'Поиск в магазине': 'Search in shop',
+  'Как в игре': 'In-game',
+  'Сейчас': 'Current',
 };

@@ -102,7 +102,7 @@ export function translateCatalog(data) {
   return {
     ...data,
     areas: data.areas.map(pick),
-    groups: data.groups.map((g) => ({ ...pick(g), controls: g.controls.map(pick) })),
+    groups: data.groups.map((g) => ({ ...pick(g), controls: g.controls.map((c) => ({ ...pick(c), ...(c.item_icon ? { label: c.english } : {}) })) })),
     preview: shop
       ? { ...data.preview, shop: { ...shop, basics: titled(shop.basics), upgrades: titled(shop.upgrades), guide: titled(shop.guide) } }
       : data.preview,

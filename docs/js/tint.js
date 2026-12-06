@@ -135,7 +135,7 @@ export function createTinter({ store, controls, images, toast }) {
 
   async function tintAll(tint) {
     const current = store.get();
-    const targets = controls.filter((c) => current[c.id] || c.preview);
+    const targets = controls.filter((c) => !c.item_icon && (current[c.id] || c.preview));
     const next = { ...current };
     let done = 0;
     let skipped = 0;
@@ -155,7 +155,7 @@ export function createTinter({ store, controls, images, toast }) {
   function untintAll() {
     const current = store.get();
     const next = { ...current };
-    controls.filter((c) => current[c.id]?.tint).forEach((c) => { next[c.id] = untinted(current[c.id]); });
+    controls.filter((c) => !c.item_icon && current[c.id]?.tint).forEach((c) => { next[c.id] = untinted(current[c.id]); });
     store.replace(next);
   }
 

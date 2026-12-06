@@ -14,7 +14,8 @@ class PreviewVarsTest(unittest.TestCase):
         missing = []
         for cid, control in catalog.controls().items():
             name = "--" + cid.replace(".", "-")
-            found = (f"'{cid}'" in js or cid.endswith(".fillImg")) if control["type"] == "image" else f"var({name}" in css
+            found = (f"'{cid}'" in js or cid.endswith(".fillImg") or
+                     (control.get("item_icon") and "export function applyItemIcons(" in js)) if control["type"] == "image" else f"var({name}" in css
             if not found and cid not in catalog.GAME_ONLY:
                 missing.append(cid)
         self.assertEqual(missing, [])
