@@ -62,20 +62,17 @@
     <button id="mode-hud" type="button" role="tab" aria-selected="true" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-palette"/></svg>Изменение худа</button>
     <button id="mode-items" type="button" role="tab" aria-selected="false" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-backpack"/></svg>Иконки предметов <b id="itemsCount" class="badge" hidden></b></button>
   </div>
-  <label class="project">
-    <span>Проект</span>
-    <input id="projectName" maxlength="60" spellcheck="false" aria-label="Название проекта">
-  </label>
-  <span id="saveState" class="save-state" role="status"></span>
   <span class="grow"></span>
-  <div class="group">
-    <button id="undo" type="button" title="Отменить последнюю правку (Ctrl+Z)"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-undo"/></svg>Отменить</button>
-    <button id="redo" type="button" title="Вернуть отменённое (Ctrl+Shift+Z)">Вернуть<svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-redo"/></svg></button>
-  </div>
-  <button id="versionsBtn" type="button" title="Сохранить снимок худа или вернуться к прошлому"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-history"/></svg>Версии</button>
   <div class="menu-wrap">
-    <button id="fileBtn" type="button" aria-haspopup="true" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-folder_open"/></svg>Файл<svg class="ic drop" aria-hidden="true"><use href="img/icons.svg#i-arrow_drop_down"/></svg></button>
-    <div id="fileMenu" class="popover menu" hidden>
+    <button id="fileBtn" type="button" aria-haspopup="true" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-folder_open"/></svg>Проект<svg class="ic drop" aria-hidden="true"><use href="img/icons.svg#i-arrow_drop_down"/></svg></button>
+    <div id="fileMenu" class="popover menu project-menu" hidden>
+      <label class="menu-project">
+        <span>Название проекта</span>
+        <input id="projectName" maxlength="60" spellcheck="false" aria-label="Название проекта">
+      </label>
+      <hr>
+      <button id="versionsBtn" type="button" title="Сохранить снимок худа или вернуться к прошлому"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-history"/></svg>Версии</button>
+      <hr>
       <button id="exportFile" type="button"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-save"/></svg>Сохранить проект в файл</button>
       <button id="importFile" type="button"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-upload_file"/></svg>Открыть проект из файла</button>
       <hr>
@@ -86,6 +83,10 @@
     </div>
     <input id="sectionInput" type="file" accept=".json,application/json" hidden>
     <input id="importInput" type="file" accept=".json,application/json" hidden>
+  </div>
+  <div class="group history-group">
+    <button id="undo" type="button" class="icon" title="Отменить последнюю правку (Ctrl+Z)" aria-label="Отменить"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-undo"/></svg></button>
+    <button id="redo" type="button" class="icon" title="Вернуть отменённое (Ctrl+Shift+Z)" aria-label="Вернуть"><svg class="ic" aria-hidden="true"><use href="img/icons.svg#i-redo"/></svg></button>
   </div>
   <div class="seg lang-switch" role="group" aria-label="Язык сайта">
     <button type="button" data-lang="ru" lang="ru" title="Русский">RU</button>

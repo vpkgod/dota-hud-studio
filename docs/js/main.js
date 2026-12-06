@@ -362,14 +362,13 @@ async function start() {
     $('redo').disabled = !store.canRedo();
   }
 
-  const saveState = $('saveState');
+  let saveWarned = false;
   function save() {
     const ok = saveProject({ name: projectName, values: store.get() });
-    saveState.dataset.state = ok ? 'saved' : 'failed';
-    saveState.textContent = ok ? t('Сохранено в этом браузере') : t('Не сохраняется: хранилище браузера выключено');
-    saveState.title = ok
-      ? t('Работа сохраняется сама после каждой правки. Чтобы перенести худ на другой компьютер, сохрани проект в файл.')
-      : t('Сохрани проект в файл через меню «Файл», иначе после закрытия вкладки он пропадёт.');
+    if (!ok && !saveWarned) {
+      saveWarned = true;
+      toast(t('Не сохраняется: хранилище браузера выключено'));
+    }
   }
   const saveLater = debounce(save, SAVE_DELAY_MS);
 
@@ -385,8 +384,6 @@ async function start() {
     refreshStage();
     panel.refresh({ pressing: pressing || isColorPopOpen() });
     paintCounts();
-    saveState.dataset.state = 'saving';
-    saveState.textContent = t('Сохраняю…');
     saveLater();
   });
 
@@ -423,9 +420,8 @@ async function start() {
     dialog: $('versionsDialog'), store, controls: all, toast,
     apply: (values) => store.replace(cleanValues(values)),
   });
-  $('versionsBtn').addEventListener('click', versions.open);
-
   const closeFileMenu = wirePopover($('fileBtn'), $('fileMenu'));
+  $('versionsBtn').addEventListener('click', () => { closeFileMenu(); versions.open(); });
   $('exportFile').addEventListener('click', async () => {
     closeFileMenu();
     await exportProject({ name: projectName, values: store.get() }, images);

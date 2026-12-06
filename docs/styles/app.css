@@ -597,19 +597,18 @@ button.primary .badge { background: var(--on-primary); color: var(--primary); ma
 .mode-switch { flex: none; }
 .mode-switch button { min-height: 38px; padding: 0 14px; background: var(--surface-high); color: var(--on-surface); }
 .mode-switch button[aria-pressed='true'] .badge { background: var(--on-primary); color: var(--primary); }
-@media (max-width: 1680px) {
-  .top { gap: 5px; padding: 10px 12px; }
-  .brand { margin-right: 4px; gap: 8px; }
-  .project { flex: 0 1 110px; padding-left: 8px; }
-  .project span { display: none; }
-  .project input { width: 100%; min-width: 72px; }
-  .save-state { flex: none; font-size: 0; gap: 0; }
-  .save-state::before { margin-right: 0; }
-  .top button { padding: 0 10px; gap: 6px; }
-  .mode-switch button { padding: 0 12px; }
+.history-group button.icon { width: 38px; min-height: 38px; padding: 0; background: var(--surface-high); color: var(--on-surface); }
+.history-group button.icon:disabled { opacity: .38; }
+.project-menu { min-width: 268px; }
+.menu-project { display: grid; gap: 6px; padding: 6px 16px 8px; }
+.menu-project span { font-size: 12px; color: var(--on-surface-variant); }
+.menu-project input {
+  width: 100%; height: 38px; padding: 0 12px; border: 1px solid var(--outline-variant);
+  border-radius: 10px; background: var(--surface-lowest); font-weight: 600; font-size: 14px;
 }
-@media (max-width: 1340px) {
-  .top { flex-wrap: wrap; }
+.menu-project input:focus { outline: none; border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+@media (max-width: 1120px) {
+  .top { flex-wrap: wrap; gap: 6px; padding: 10px 12px; }
 }
 body[data-mode='items'] .work { grid-template-columns: var(--panel-w) 16px minmax(0, 1fr); padding: 0 16px 16px 16px; }
 body[data-mode='items'] .nav { display: none; }
