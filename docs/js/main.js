@@ -325,6 +325,7 @@ async function start() {
     tools: {
       upload, uploads: images.uploads, imageUrl: images.url, applyTheme, uploadVideo, videoUrl: images.url, shape, originalSize: (path) => data.sizes?.[path] || null,
       tint: tinter.tintOne, untinted: tinter.untinted, tintAll: tinter.tintAll, untintAll: tinter.untintAll,
+      tintItems: tinter.tintItems, untintItems: tinter.untintItems,
     },
     onHover: hint,
     onSelectItem: (control) => itemsShop.setSelected(control.id, { switchTab: true }),

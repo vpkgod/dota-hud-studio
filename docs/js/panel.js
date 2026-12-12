@@ -21,6 +21,7 @@ export function createPanel({ root, store, areas, groups, tools, onHover, onView
   let counters = [];       // функции, обновляющие счётчики и кнопки сброса на странице
   let listedChanges = '';  // какие настройки показаны на странице «Изменения»
   let bulkFill = DEFAULT_TINT.fill;
+  let bulkItemsFill = DEFAULT_TINT.fill;
   let selectedItem = groups.find((g) => g.id === 'items')?.controls[0];
   let itemQuery = '';
   let itemTab = 'basics';
@@ -97,6 +98,7 @@ export function createPanel({ root, store, areas, groups, tools, onHover, onView
         bulk.node,
         h('div', { class: 'button-row' },
           button('ghost', t('Перекрасить все картинки'), () => tools.tintAll({ ...DEFAULT_TINT, fill: bulkFill })),
+          button('ghost', t('Перекрасить все иконки предметов'), () => tools.tintItems({ ...DEFAULT_TINT, fill: bulkFill })),
           button('link', t('убрать перекраску со всех'), tools.untintAll)),
       ]),
     ];
@@ -270,11 +272,27 @@ export function createPanel({ root, store, areas, groups, tools, onHover, onView
         if (root.scrollTop > 0) root.scrollTo({ top: 0, behavior: 'smooth' });
       },
     };
+    const bulkItems = fillWidget({ label: t('Цвет всех иконок') }, bulkItemsFill, (fill) => { bulkItemsFill = fill; });
+    const quickItemColors = h('div', { class: 'theme-colors' },
+      THEME_COLORS.map((color) => button('', '', () => {
+        const fill = { dir: 'v', stops: [{ p: 0, c: color }, { p: 1, c: color }] };
+        bulkItemsFill = fill;
+        bulkItems.sync(fill);
+        tools.tintItems({ ...DEFAULT_TINT, fill });
+      }, { style: { background: color }, 'aria-label': t('Перекрасить все иконки: {color}', { color }) })));
+    const bulkSection = section('items.bulk', t('Все иконки предметов одним цветом'), null, [
+      h('p', { class: 'note', text: t('Перекрашивает сразу все иконки предметов из магазина. Рисунок сохраняется.') }),
+      quickItemColors,
+      bulkItems.node,
+      h('div', { class: 'button-row' },
+        button('ghost', t('Перекрасить все иконки'), () => tools.tintItems({ ...DEFAULT_TINT, fill: bulkItemsFill })),
+        button('link', t('убрать перекраску со всех'), tools.untintItems)),
+    ]);
     const nodes = [h('header', { class: 'page-head' },
       h('div', { class: 'title-row' }, h('h1', { text: group.title }), changeTools(group.controls, t('сбросить весь раздел'))),
       h('p', { class: 'lead', text: group.about }),
       h('p', { class: 'note', text: t('PNG, JPG, WebP и GIF. Из GIF берётся первый кадр; анимация иконок пока не поддерживается.') })),
-      editor, search, h('div', { class: 'chips item-tabs' }, tabs), count, list];
+      bulkSection, editor, search, h('div', { class: 'chips item-tabs' }, tabs), count, list];
     itemsCache = {
       nodes, api: itemsApi, rows: localRows, counters: localCounters,
       sync() {

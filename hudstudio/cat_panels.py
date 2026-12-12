@@ -33,7 +33,7 @@ def talent_tree():
                    [emit(STATBRANCH, "#UpgradeStatLevelContainer .active_level.LevelPanel")],
                    HUD_IMG + "pip_on_png.png", "75% 75%"),
              image("tree.statPipOff", "Пустая отметка",
-                   [emit(STATBRANCH, "#UpgradeStatLevelContainer .LevelPanel:not(.active_level):not(.next_level)")],
+                   [emit(STATBRANCH, "#UpgradeStatLevelContainer .LevelPanel:not(.active_level)")],
                    HUD_IMG + "pip_off_png.png")),
         *sub("Текст талантов",
              text("tree.label", label, "#e1e1e1", 15, hi=28),

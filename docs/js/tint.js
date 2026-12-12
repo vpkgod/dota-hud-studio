@@ -133,31 +133,44 @@ export function createTinter({ store, controls, images, toast }) {
     }
   }
 
-  async function tintAll(tint) {
-    const current = store.get();
-    const targets = controls.filter((c) => !c.item_icon && (current[c.id] || c.preview));
-    const next = { ...current };
-    let done = 0;
-    let skipped = 0;
-    for (const control of targets) {
-      toast(t('Перекрашиваю картинки: {n} из {total}', { n: done + skipped + 1, total: targets.length }));
-      try {
-        next[control.id] = await tintedValue(control, current[control.id], tint, images);
-        done += 1;
-      } catch {
-        skipped += 1;
+  let busy = false;
+
+  async function tintBatch(predicate, tint) {
+    if (busy) return;
+    busy = true;
+    try {
+      const current = store.get();
+      const targets = controls.filter((c) => predicate(c) && (current[c.id] || c.preview));
+      const next = { ...current };
+      let done = 0;
+      let skipped = 0;
+      for (const control of targets) {
+        toast(t('Перекрашиваю картинки: {n} из {total}', { n: done + skipped + 1, total: targets.length }));
+        try {
+          next[control.id] = await tintedValue(control, current[control.id], tint, images);
+          done += 1;
+        } catch {
+          skipped += 1;
+        }
       }
+      store.replace(next);
+      toast(skipped ? t('Готово: {done}. Не получилось: {skipped}.', { done, skipped }) : t('Готово, перекрашено картинок: {done}.', { done }));
+    } finally {
+      busy = false;
     }
-    store.replace(next);
-    toast(skipped ? t('Готово: {done}. Не получилось: {skipped}.', { done, skipped }) : t('Готово, перекрашено картинок: {done}.', { done }));
   }
 
-  function untintAll() {
+  function untintBatch(predicate) {
     const current = store.get();
     const next = { ...current };
-    controls.filter((c) => !c.item_icon && current[c.id]?.tint).forEach((c) => { next[c.id] = untinted(current[c.id]); });
+    controls.filter((c) => predicate(c) && current[c.id]?.tint).forEach((c) => { next[c.id] = untinted(current[c.id]); });
     store.replace(next);
   }
 
-  return { tintOne, untinted, tintAll, untintAll };
+  const tintAll = (tint) => tintBatch((c) => !c.item_icon, tint);
+  const untintAll = () => untintBatch((c) => !c.item_icon);
+  const tintItems = (tint) => tintBatch((c) => Boolean(c.item_icon), tint);
+  const untintItems = () => untintBatch((c) => Boolean(c.item_icon));
+
+  return { tintOne, untinted, tintAll, untintAll, tintItems, untintItems };
 }

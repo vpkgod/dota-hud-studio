@@ -678,4 +678,10 @@ export default {
   'Поиск в магазине': 'Search in shop',
   'Как в игре': 'In-game',
   'Сейчас': 'Current',
+  'Цвет всех иконок': 'Color for all icons',
+  'Все иконки предметов одним цветом': 'All item icons in one color',
+  'Перекрашивает сразу все иконки предметов из магазина. Рисунок сохраняется.': 'Recolors all shop item icons at once. The artwork is preserved.',
+  'Перекрасить все иконки': 'Recolor all icons',
+  'Перекрасить все иконки: {color}': 'Recolor all icons: {color}',
+  'Перекрасить все иконки предметов': 'Recolor all item icons',
 };

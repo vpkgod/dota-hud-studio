@@ -73,6 +73,17 @@ class RealCssTest(unittest.TestCase):
         missing = sorted(p for p in props if f"{p}:" not in text)
         self.assertEqual(missing, [])
 
+    def test_no_chained_not_selectors(self):
+        """Panorama не парсит два :not(...) подряд и роняет загрузку layout с FATAL ERROR."""
+        bad = [
+            (cid, selector)
+            for cid, control in catalog.controls().items()
+            for target in control["emit"]
+            for selector in target["sel"]
+            if re.search(r":not\([^)]*\)\s*:not\(", selector)
+        ]
+        self.assertEqual(bad, [])
+
     def test_numeric_defaults_match_game(self):
         styles = latest_styles()
         text = (styles / "hud/hud_reborn.css").read_text("utf8")
